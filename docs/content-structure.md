@@ -2,7 +2,7 @@ For teams; a learner working alone can delete this file.
 
 # Content and structure
 
-Written by: [vul hier jullie voornaam of GitHub-gebruikersnamen in]
+Written by: Servaasduymm
 
 ## 1. Content inventory
 
