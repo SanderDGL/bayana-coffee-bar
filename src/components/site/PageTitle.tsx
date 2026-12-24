@@ -35,8 +35,8 @@ export function PageTitle({ title, intro, tone = 'oat', image, imageAccent = 'te
       )}
     >
       <div className="grid gap-4">
-        <h1 className="max-w-[22ch] text-3xl">{title}</h1>
-        {intro && <p className="max-w-(--container-reading) text-lg">{intro}</p>}
+        <h1 className="max-w-[22ch] text-3xl text-forest">{title}</h1>
+        {intro && <p className="max-w-(--container-reading) text-lg text-forest">{intro}</p>}
         {children}
       </div>
       {image && (
