@@ -1,8 +1,7 @@
-// The facts of the example site. When you turn the starter into your own project, this file and the
-// seed are where the example content lives.
+// The facts of our site. This file and the seed are where the first content of the site lives. The file
+// keeps the name it has in the course's starter, so the course's recipes still fit.
 //
-// Campus Cycle is a made-up bicycle repair service at a college. Every fact here comes from the
-// course's Campus Cycle fact sheet, so the site, the lessons and the exercises all tell the same story.
+// Bayana Café Bar is a made-up specialty coffee café in the centre of Ghent that gives coffee workshops.
 //
 // The seed (src/seed/seed.ts) copies these facts into the database ONCE per database: after its first
 // complete run it notes in the database that the example was added, and every later run, on each
@@ -19,9 +18,9 @@
 // `as const` makes every value here fixed: TypeScript then knows, for example, that the clinic's day is
 // exactly 'Saturday', not just "some text", and warns about a typo anywhere it is used.
 
-// The site's name: in the header, the footer and every browser tab ("<Page> · Campus Cycle", from
+// The site's name: in the header, the footer and every browser tab ("<Page> · Bayana Café Bar", from
 // SITE_TITLE below). Change it here, once.
-export const SITE_NAME = 'Campus Cycle'
+export const SITE_NAME = 'Bayana Café Bar'
 
 // The browser tab's title. The home page shows the name alone; every other page gives only its own part
 // (such as "Repair clinic") and Next.js adds " · " and the name after it, so a tab or a bookmark says both
@@ -31,9 +30,9 @@ export const SITE_TITLE = { default: SITE_NAME, template: `%s · ${SITE_NAME}` }
 export const CAMPUS_CYCLE = {
   // The place, the e-mail address and the pricing rule (below) go into the Site facts global
   // (src/globals/SiteFacts.ts): every page that shows them reads them from there.
-  place: 'Workshop B, Student Centre',
-  email: 'hello@campuscycle.example',
-  pricingRule: 'Tools, a tutor and standard parts are included. Bring your own parts and pay EUR 5 less per bicycle.',
+  place: 'Bayana Café Bar, city centre, Ghent',
+  email: 'hello@bayanacafebar.example',
+  pricingRule: 'All coffee and materials are included in the price of a workshop.',
   // The clinic is NOT in the seed: you add it yourself in /admin (a later exercise in the course asks
   // you to add it), with its time slots. These are the agreed facts for it: Saturday 15:00 to 17:00,
   // four 30-minute slots, two bicycles per slot.
