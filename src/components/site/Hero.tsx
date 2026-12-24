@@ -21,7 +21,7 @@ export function Hero({ title, text, actions, image }: HeroProps) {
   return (
     <section className="grid items-center gap-block rounded-panel bg-oat p-6 sm:p-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:p-14">
       <div className="grid gap-5">
-        <p className="text-sm font-bold tracking-[0.08em] text-ink-soft uppercase">{TAGLINE}</p>
+        <p className="text-sm font-bold tracking-[0.08em] text-ink uppercase">{TAGLINE}</p>
         <h1 className="text-4xl">{title}</h1>
         {text && <p className="max-w-[46ch] text-lg">{text}</p>}
         {actions && <div className="mt-2 flex flex-wrap gap-3">{actions}</div>}
