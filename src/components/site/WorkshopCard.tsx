@@ -6,7 +6,7 @@
 // (accent): purple means workshops on this site, coral the clinic.
 import type { Workshop } from '@/payload-types'
 import { Badge } from '@/components/ui/badge'
-import { formatPrice, imageFrom, levelLabel } from '@/lib/format'
+import { formatPrice, formatWhen, imageFrom, levelLabel } from '@/lib/format'
 import { FramedCard } from './FramedCard'
 import { TopicList } from './TopicList'
 
@@ -29,8 +29,8 @@ export function WorkshopCard({ workshop, query = '', headingLevel = 'h3' }: Work
     >
       <Badge tone={workshop.level === 'beginner' ? 'mint' : 'yellow'}>{levelLabel(workshop.level)}</Badge>
       <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1">
-        <dt className="text-ink-soft">Duration</dt>
-        <dd className="font-semibold">{workshop.duration}</dd>
+        <dt className="text-ink-soft">When</dt>
+        <dd className="font-semibold">{formatWhen(workshop)}</dd>
         <dt className="text-ink-soft">Price</dt>
         <dd className="font-semibold">{formatPrice(workshop.price)}</dd>
       </dl>

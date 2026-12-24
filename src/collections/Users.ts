@@ -10,7 +10,7 @@ export const Users: CollectionConfig = {
   },
   auth: true,
   access: {
-    // Only editors may open /admin.
+    // Only editors may open /admin. Members of the optional members' area never can.
     admin: isEditor,
     create: editorsOnly,
     read: editorsOnly,
