@@ -7,23 +7,10 @@ goes wrong.
 
 ## Members, roles and pairs
 
-The default for each team size:
-- **Six members:** each member holds one role. There are three pairs: one for each of your two user
-  tasks, and one for the content model with releases.
-- **Five members:** one member holds both *releases and repository* and *content model and data*,
-  and works as the third pair alone.
-- **Four members:** the same, and the member with *design and accessibility* also holds *research
-  and testing*. Each task role pairs with one of the two members who hold two roles.
-
-In a team of five or four, the same name stands in two rows. In a team of five, the member with two
-roles writes "alone" in the last column. Your team may share the roles differently. Then write how,
-and why, in the last line.
-
-</td></tr></table>
-
 | Role | Member | Works in a pair with |
 | --- | --- | --- |
-| Releases and repository & Content model and data | Servaas | Tibo |
+| Releases and repository | Servaas | Tibo |
+| Content model and data | Servaas | Tibo |
 | The informational task | Sander | Gus |
 | The transactional task | Gus | Sander |
 | Design and accessibility | Norbert | - |
@@ -36,12 +23,12 @@ and why, in the last line.
 - **Where we talk:** Scheduled alignments take place on Microsoft Teams, while quick, off-meeting messaging happens on Whatsapp
 - **How quickly we answer a teammate:** Within 24 hours
 - **When and how long we meet:** 1-1,5 hours long alignments every monday until the deadline, starting with the kick-off on December 21st (December 28th, January 4th)
-- **Where we write down what we agreed:** In a shared [Google Docs](https://docs.google.com/document/d/1Rg_JSbY1LxxHEjDJWnB1OiMQPk0e04APZYgVG-OaokE/edit?usp=sharing) document
+- **Where we write down what we agreed:** In a shared Google Docs document (the link is in our WhatsApp group)
 
 ## How we decide
 
 - **What a role holder decides alone:** Once a decision or a change doesn't affect other responsibility areas or the project as a whole, the role holder can make preliminary decisions. However when there is a presentable output, the roleholder shares it with the team. At least 2 team members should provide feedback within 48 hours. If the role holder agrees with the feedback, modifies the output accordingly. If no agreement can be made, the argument should be presented on the next collective team meeting and discussed together.
-- **What needs the pair: Every decision that affects other role holder's work should be dicsussed with the pertinent role holder (e.g. if a unique booking process requires more parameters to be recorded than by default/or originally developed by the **content model and date role holder**, the decision should be discussed in advance)
+- **What needs the pair:** Every decision that affects other role holder's work should be dicsussed with the pertinent role holder (e.g. if a unique booking process requires more parameters to be recorded than by default/or originally developed by the content model and data role holder, the decision should be discussed in advance)
 - **What needs the whole team:** Only decision, that affects the project as a whole (e.g. changes in the initial concept, like adding bookable lectures beside the workshops). In addition any other decision dilemmas can be shared through Whatsapp or in meetings.
 - **How we settle a disagreement, and when we write a decision record:** Every multilateral decisions should be recorded in Google Docs. Role holders should make a list of dillemas to be discussed or decisions to be collectively made pertinent to their responsibility area before meetings, so the critical decision points and questions can be proposed to the team during the meeting.
 
@@ -69,8 +56,9 @@ We ask a teammate for a review in the Whatsapp chat, when the author is not sure
 
 ## Agreed by
 
-| Norbert | 2026.12.24.|
+| Member | Date |
 | --- | --- |
+| Norbert | 24 December 2026 |
 | TODO: name | TODO: date |
 | TODO: name | TODO: date |
 | TODO: name | TODO: date |

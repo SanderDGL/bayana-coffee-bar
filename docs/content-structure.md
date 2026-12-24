@@ -4,18 +4,18 @@ For teams; a learner working alone can delete this file.
 
 Written by: Servaasduymm
 
-## 1. Content inventory
+## Content inventory
 
 | Content | User question | Source | Kept up to date by | Pages | Status |
 |---|---|---|---|---|---|
-| Workshopinformatie | Welke workshops kan ik volgen en wat leer ik? | Workshopbeschrijvingen van Bayana | Workshopbeheerder | Home, Workshops, Workshopdetail | written |
-| Workshopmomenten | Wanneer vindt een workshop plaats en zijn er plaatsen vrij? | Workshopplanning | Workshopbeheerder | Workshopdetail, Boeking | written |
-| Boekingen | Hoe kan ik een plaats reserveren? | Ingevoerde boekingsgegevens | Workshopbeheerder | Boeking, Bevestiging | written |
-| Instructeurs | Wie geeft de workshop? | Biografie en foto van de instructeur | Workshopbeheerder | Workshopdetail | written |
-| Blogartikelen | Welke informatie en tips zijn er over koffie? | Artikelen van de vaste blogauteur | Blogbeheerder | Home, Blog, Blogdetail | written |
-| Blogtopics | Over welk koffieonderwerp gaat een artikel? | Onderwerp van het artikel | Blogbeheerder | Blog, Blogdetail | written |
+| Workshop information | Which workshops can I follow and what will I learn? | Bayana workshop descriptions | Workshop manager | Home, Workshops, Workshop detail | written |
+| Workshop sessions | When does a workshop take place and are there places left? | Workshop schedule | Workshop manager | Workshop detail, Booking | written |
+| Bookings | How can I reserve a place? | The booking details users enter | Workshop manager | Booking, Confirmation | written |
+| Instructors | Who gives the workshop? | Biography and photo of the instructor | Workshop manager | Workshop detail | written |
+| Blog articles | What information and tips are there about coffee? | Articles by the regular blog author | Blog manager | Home, Blog, Blog detail | written |
+| Blog topics | Which coffee topic is an article about? | Topic of the article | Blog manager | Blog, Blog detail | written |
 
-## 2. Content model
+## Content model
 
 | Collection | Its fields |
 |---|---|
@@ -37,20 +37,20 @@ Written by: Servaasduymm
 
 **Our many-to-many:** BlogPosts and Topics. Each blog article displays its topics on the blog detail page. Each topic page displays all articles associated with that topic.
 
-**Our drawing:** To be added as `content-model.jpg` in the `docs/` folder.
+**Our drawing:** ![Our content model](content-model.png)
 
-## 3. Sitemap
+## Sitemap
 
 | Page | Address | Its job | Leads to |
 |---|---|---|---|
-| Home | `/` | Bayana voorstellen en workshops en blog uitlichten | Workshops, Blog, About |
-| Workshops | `/workshops` | Overzicht van de drie workshops | Workshopdetail |
-| Workshopdetail | `/workshops/<slug>` | Informatie, instructeur en beschikbare sessies tonen | Boeking |
-| Boeking | `/booking/<session-id>` | Gegevens invullen en één plaats reserveren | Bevestiging |
-| Blog | `/blog` | Artikelen doorzoeken en filteren op topics | Blogdetail, Topics |
-| Blogdetail | `/blog/<slug>` | Volledig artikel en bijbehorende topics tonen | Blog, Topic |
-| Topics | `/topics/<slug>` | Artikelen per onderwerp tonen | Blogdetail |
-| About & Contact | `/about` | Verhaal, missie en contactgegevens tonen | Home |
+| Home | `/` | Introduce Bayana and highlight the workshops and the blog | Workshops, Blog, About |
+| Workshops | `/workshops` | Overview of the three workshops | Workshop detail |
+| Workshop detail | `/workshops/<slug>` | Show the information, the instructor and the available sessions | Booking |
+| Booking | `/booking/<session-id>` | Fill in details and reserve one place | Confirmation |
+| Blog | `/blog` | Search articles and filter them by topic | Blog detail, Topics |
+| Blog detail | `/blog/<slug>` | Show the full article and its topics | Blog, Topic |
+| Topics | `/topics/<slug>` | Show the articles per topic | Blog detail |
+| About & Contact | `/about` | Show the story, the mission and the contact details | Home |
 
 | Page that does not count | Address |
 |---|---|
@@ -58,12 +58,12 @@ Written by: Servaasduymm
 | Privacy page | `/privacy` |
 | Not-found page | `/404` |
 
-## 4. Navigation labels
+## Navigation labels
 
 - **The words in our main menu:** Home, Workshops, Blog, About & Contact.
-- **Why users will understand these words:** The labels are short, familiar and clearly indicate what visitors can find on each page. Workshops and Blog directly reflect the two main purposes of the website.
+- **Why users will understand these words:** The labels are short, familiar and clearly indicate what users can find on each page. Workshops and Blog directly reflect the two main purposes of the website.
 
-## 5. Each user task, step by step
+## Each user task, step by step
 
 **Task 1: Book a workshop**
 
