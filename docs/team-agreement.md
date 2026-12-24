@@ -23,13 +23,13 @@ and why, in the last line.
 
 | Role | Member | Works in a pair with |
 | --- | --- | --- |
-| Releases and repository & Content model and data | TODO: name | Servaas |
+| Releases and repository & Content model and data | Servaas | Tibo |
 | The informational task | Sander | Gus |
 | The transactional task | Gus | Sander |
 | Design and accessibility | Norbert | - |
-| Research and testing | Tibo | - |
+| Research and testing | Tibo | Servaas |
 
-- **How we share the roles: As the course's default for our team size. However Gus and Sander work closely together developing the user tasks. All other members work individually, but communicate every significant decision or presentable output with the team. At least 2 members from the team should provide meaningful feedback within 48 hours.
+- **How we share the roles:** As the course's default for our team size. However Gus and Sander work closely together developing the user tasks. All other members work individually, but communicate every significant decision or presentable output with the team. At least 2 members from the team should provide meaningful feedback within 48 hours.
 
 ## How we communicate
 
