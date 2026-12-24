@@ -9,22 +9,22 @@ import Image from 'next/image'
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
-const TONES = { mint: 'bg-mint-wash', blue: 'bg-blue-tint', purple: 'bg-purple-wash', yellow: 'bg-yellow-wash' }
+const TONES = { sage: 'bg-sage-wash', oat: 'bg-oat-wash', forest: 'bg-forest-wash', sand: 'bg-sand-wash' }
 
 type PageTitleProps = {
   title: string
   intro?: string | null
   tone?: keyof typeof TONES
   image?: { src: string; alt: string } | null
-  // The colour of the picture's offset: coral or purple.
-  imageAccent?: 'coral' | 'purple'
+  // The colour of the picture's offset: terracotta or forest.
+  imageAccent?: 'terracotta' | 'forest'
   // Optional small things under the intro, for example badges.
   children?: ReactNode
   // For example a smaller top margin when a "Workshops ›" line (ParentLink) sits above the title.
   className?: string
 }
 
-export function PageTitle({ title, intro, tone = 'mint', image, imageAccent = 'coral', children, className }: PageTitleProps) {
+export function PageTitle({ title, intro, tone = 'sage', image, imageAccent = 'terracotta', children, className }: PageTitleProps) {
   return (
     <header
       className={cn(
@@ -43,7 +43,7 @@ export function PageTitle({ title, intro, tone = 'mint', image, imageAccent = 'c
         <div
           className={cn(
             'framed relative aspect-[3/2] overflow-hidden [--offset-size:8px]',
-            imageAccent === 'purple' ? 'offset-purple' : 'offset-coral',
+            imageAccent === 'forest' ? 'offset-forest' : 'offset-terracotta',
           )}
         >
           <Image src={image.src} alt={image.alt} fill sizes="(min-width: 768px) 24rem, 100vw" className="object-cover" />

@@ -3,7 +3,7 @@
 // Every value comes from the workshop's own record, so a change in /admin shows here at once.
 //
 // What to change for your own site: which facts the card shows (the <dl> below), and the colour
-// (accent): purple means workshops and articles on this site.
+// (accent): forest means workshops and articles on this site.
 import type { Workshop } from '@/payload-types'
 import { Badge } from '@/components/ui/badge'
 import { formatPrice, imageFrom, levelLabel } from '@/lib/format'
@@ -24,10 +24,10 @@ export function WorkshopCard({ workshop, query = '', headingLevel = 'h3' }: Work
       title={workshop.title}
       href={`/workshops/${workshop.slug}${query}`}
       image={imageFrom(workshop.image)}
-      accent="purple"
+      accent="forest"
       headingLevel={headingLevel}
     >
-      <Badge tone={workshop.level === 'beginner' ? 'mint' : 'yellow'}>{levelLabel(workshop.level)}</Badge>
+      <Badge tone={workshop.level === 'beginner' ? 'sage' : 'sand'}>{levelLabel(workshop.level)}</Badge>
       <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1">
         <dt className="text-ink-soft">Length</dt>
         <dd className="font-semibold">{workshop.duration}</dd>

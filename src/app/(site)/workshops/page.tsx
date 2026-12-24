@@ -67,7 +67,7 @@ export default async function WorkshopsPage({ searchParams }: Props) {
       <PageTitle
         title="Workshops"
         intro="Learn about specialty coffee in a small group. Choose a workshop, then book a session on its page."
-        tone="purple"
+        tone="forest"
       />
       <div className="grid gap-block">
         <WorkshopFilters topics={topics} filters={filters} />

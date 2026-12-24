@@ -84,11 +84,11 @@ export default async function WorkshopPage({ params, searchParams }: Props) {
   return (
     <article className="pb-6">
       <ParentLink href={back} label="Workshops" current={workshop.title} />
-      <PageTitle title={workshop.title} intro={workshop.summary} image={imageFrom(workshop.image)} imageAccent="purple" tone="purple" className="mt-3 sm:mt-4" />
+      <PageTitle title={workshop.title} intro={workshop.summary} image={imageFrom(workshop.image)} imageAccent="forest" tone="forest" className="mt-3 sm:mt-4" />
 
       <div className="grid gap-block lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
         {/* First in the page (a phone shows it first), on the right on wide screens. */}
-        <section aria-labelledby="facts" className="framed grid gap-4 p-6 offset-purple lg:col-start-2 lg:row-start-1">
+        <section aria-labelledby="facts" className="framed grid gap-4 p-6 offset-forest lg:col-start-2 lg:row-start-1">
           <h2 id="facts" className="text-xl">At a glance</h2>
           <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2">
             <dt className="text-ink-soft">Price</dt>
@@ -136,7 +136,7 @@ export default async function WorkshopPage({ params, searchParams }: Props) {
 
           <TopicList topics={workshop.topics} />
 
-          <section aria-labelledby="book" className="framed grid gap-5 p-5 offset-purple sm:p-8">
+          <section aria-labelledby="book" className="framed grid gap-5 p-5 offset-forest sm:p-8">
             <h2 id="book" className="text-2xl">Book your place</h2>
             {sessions.length === 0 ? (
               <Notice tone="warning" label="No sessions yet">

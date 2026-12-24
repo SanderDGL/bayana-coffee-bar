@@ -46,7 +46,7 @@ export default async function BookedPage({ params, searchParams }: Props) {
   if (!confirmed) {
     return (
       <div className="pb-6">
-        <PageTitle title="Booking confirmation" tone="yellow" />
+        <PageTitle title="Booking confirmation" tone="sand" />
         <Notice tone="warning" label="Please note" className="max-w-3xl">
           <p className="font-heading text-xl font-extrabold">We can&apos;t show this booking confirmation.</p>
           <p>The link may be incomplete or out of date. The workshop&apos;s page shows its sessions and how many places each one has left.</p>
@@ -71,7 +71,7 @@ export default async function BookedPage({ params, searchParams }: Props) {
           {/* "Your booking is saved." and the made-up-data notice: src/content/campus-cycle.ts. */}
           <p className="font-semibold">{BOOKING_CONFIRMATION}</p>
         </Notice>
-        <section aria-labelledby="booking" className="framed grid gap-4 p-6 offset-mint">
+        <section aria-labelledby="booking" className="framed grid gap-4 p-6 offset-sage">
           <h2 id="booking" className="text-xl">Your booking</h2>
           <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2">
             <dt className="text-ink-soft">Workshop</dt>

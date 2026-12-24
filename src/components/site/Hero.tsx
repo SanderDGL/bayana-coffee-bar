@@ -19,7 +19,7 @@ type HeroProps = {
 
 export function Hero({ title, text, actions, image }: HeroProps) {
   return (
-    <section className="grid items-center gap-block rounded-panel bg-mint-wash p-6 sm:p-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:p-14">
+    <section className="grid items-center gap-block rounded-panel bg-oat p-6 sm:p-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:p-14">
       <div className="grid gap-5">
         <p className="text-sm font-bold tracking-[0.08em] text-ink-soft uppercase">{TAGLINE}</p>
         <h1 className="text-4xl">{title}</h1>
@@ -28,7 +28,7 @@ export function Hero({ title, text, actions, image }: HeroProps) {
       </div>
       {image && (
         // The frame and its solid offset are the course's look for a featured picture.
-        <div className="framed relative aspect-[4/3] overflow-hidden offset-purple [--offset-size:10px]">
+        <div className="framed relative aspect-[4/3] overflow-hidden offset-forest [--offset-size:10px]">
           <Image
             src={image.src}
             alt={image.alt}

@@ -36,8 +36,8 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
 
   return (
     <div className="grid gap-block pb-6">
-      <PageTitle title="Blog" intro="Brewing guides, tasting tips and stories about where coffee comes from." tone="purple" className="mb-0" />
-      <form action="/blog" method="get" aria-label="Find an article" className="grid gap-5 rounded-panel bg-blue-tint p-5 sm:p-6 md:grid-cols-[1fr_1fr_auto] md:items-end">
+      <PageTitle title="Blog" intro="Brewing guides, tasting tips and stories about where coffee comes from." tone="forest" className="mb-0" />
+      <form action="/blog" method="get" aria-label="Find an article" className="grid gap-5 rounded-panel bg-oat-wash p-5 sm:p-6 md:grid-cols-[1fr_1fr_auto] md:items-end">
         <div className="grid gap-2">
           <Label htmlFor="blog-search">Search</Label>
           <Input id="blog-search" name="q" type="search" defaultValue={q} maxLength={100} />
@@ -67,7 +67,7 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
         <ul className="grid gap-block md:grid-cols-2">
           {posts.map((post) => (
             <li key={post.id} className="grid">
-              <FramedCard title={post.title} href={`/blog/${post.slug}`} accent="purple">
+              <FramedCard title={post.title} href={`/blog/${post.slug}`} accent="forest">
                 <p>{post.excerpt}</p>
                 <p className="text-ink-soft">{formatDate(post.publishedAt)} · {post.author}</p>
               </FramedCard>
