@@ -1,48 +1,13 @@
 # Requirements
 
-What the site must do, written so that someone else can check it. Each requirement expresses a need of
-your users, and has a check that passes or fails on the live site. Add a row per requirement.
-
-**How to fill in this file**
-
-- Write your own text in the lines and tables under each grey box.
-- Replace every TODO, and the hint after it, with your own text. A section that still holds a TODO
-  counts as not filled in.
-- Delete a line or a table row that you do not use.
-- The grey boxes are guidance. The course's checks do not read them, so you may keep them or delete
-  them. In the editor, a box is every line from the one that starts with `<table` to the line
-  `</td></tr></table>`: to delete a box, delete all of those lines.
-
-In a team, write under the title who wrote this document, by first name or GitHub username.
-
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write one row per requirement. Cover both of your user tasks first, then accessibility,
-privacy and speed. The five columns:
-- **Id:** R1, R2 and so on. A number is never used again.
-- **Requirement:** who can do what, under which condition. It names no product.
-- **Serves:** the task or the need behind it, in the words of the user or the organisation, with
-  the evidence it rests on, or how you will collect it.
-- **Check:** the page, the action and the exact result on the live site, so that another person can
-  run the check without asking you.
-- **Result:** "passed" with the date you checked it on the live site, or "not yet" with what is
-  missing, for example "not yet: not built".
-
-A requirement says what the site must do. Ask of each line: can the same outcome be reached in a
-different way? "A user can see which events are full" is a requirement, because a "Full" label and
-"0 seats left" both reach it. "A red Full label on the button" is one way of building it.
-
-**Example of one row:** R1. Requirement: a user can reserve one seat at an event that still has
-seats, with a name and an e-mail address, and sees a confirmation that says the reservation is
-saved. Serves: reserving a seat; the events coordinator needs to know before each event how many
-people are coming. Check: on `/events`, open "Meet the author" and reserve a seat with made-up
-details: the confirmation says the reservation is saved, and the reservation is listed in `/admin`.
-Result: not yet: the reservation is listed in `/admin`, but the confirmation does not say that it
-is saved.
-
-</td></tr></table>
+Written by: Tibo
 
 | Id | Requirement | Serves | Check | Result |
 | --- | --- | --- | --- | --- |
-| R1 | TODO: who can do what, under which condition | TODO: the task or the need behind it | TODO: on the live site, what someone does, and what they must see | TODO: "passed" with the date you checked, or "not yet" with what is missing |
-| R2 | TODO: | TODO: | TODO: | TODO: |
+| R1 | A user can reserve one seat in a workshop session that still has space by entering a first name, last name and email address, and receives confirmation that the booking was saved. | Reserving a seat. The team needs to know whether users can complete a booking. Evidence: collect this by checking the live booking flow. | On the Workshop detail page, choose a session with space and open Booking. Enter made-up details and submit. Check that the confirmation says the booking was saved. | not yet: not built |
+| R2 | A user cannot book a workshop session that has no places left. | Preventing bookings for full sessions. The team needs to avoid accepting more bookings than a session can hold. Evidence: collect this by checking a full session on the live site. | On the Workshop detail page, open a session marked as full. Try to continue to Booking. Check that the site prevents the booking. | not yet: not built |
+| R3 | Before booking, a user can find what they will learn, who the workshop is for, and who gives it. | Helping users decide whether a workshop suits them. Evidence: collect this by checking workshop details on the live site. | Open each Workshop detail page. Check that it states what users will learn, who the workshop is for, and who gives it before the booking link or form. | not yet: not built |
+| R4 | A user can find a blog article by choosing one of its topics. | Finding useful coffee information. Evidence: collect this by checking the topic pages and article links on the live site. | Open the Blog page, choose a topic, and check that the resulting page lists articles with that topic and lets the user open one. | not yet: not built |
+| R5 | A user can complete a workshop booking using only a keyboard, and every booking field has a visible label. | Making booking usable without a mouse and helping users identify each field. Evidence: collect this by testing the booking form on the live site. | Open Booking, use Tab and the keyboard to reach and complete every field and submit the form. Check that focus moves through the form and that each field has a visible label. | not yet: not built |
+| R6 | Before submitting a booking, a user can read what information the booking stores. | Helping users understand what information they provide. Evidence: collect this by checking the booking information on the live site. | Open Booking and find the privacy information. Check that it lists the information stored for a booking, including first name, last name and email address. | not yet: not built |
+| R7 | A user can read workshop information and complete a booking on a phone-sized screen. | Letting users use the site on a phone. Evidence: collect this by checking the workshop and booking pages on a phone-sized screen. | Open a Workshop detail page and Booking at a phone-sized screen width. Check that the session details, form labels and submit control are visible and usable without sideways scrolling. | not yet: not built |
