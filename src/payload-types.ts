@@ -64,7 +64,6 @@ export type SupportedTimezones =
 export interface Config {
   auth: {
     users: UserAuthOperations;
-    members: MemberAuthOperations;
   };
   blocks: {};
   collections: {
@@ -72,13 +71,12 @@ export interface Config {
     media: Media;
     pages: Page;
     topics: Topic;
+    blogPosts: BlogPost;
+    instructors: Instructor;
     workshops: Workshop;
-    clinics: Clinic;
-    timeSlots: TimeSlot;
+    workshopSessions: WorkshopSession;
     bookings: Booking;
-    repairs: Repair;
     throttle: Throttle;
-    members: Member;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -86,12 +84,16 @@ export interface Config {
   };
   collectionsJoins: {
     topics: {
+      blogPosts: 'blogPosts';
       workshops: 'workshops';
     };
-    clinics: {
-      timeSlots: 'timeSlots';
+    instructors: {
+      workshops: 'workshops';
     };
-    timeSlots: {
+    workshops: {
+      sessions: 'workshopSessions';
+    };
+    workshopSessions: {
       bookings: 'bookings';
     };
   };
@@ -100,13 +102,12 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
     topics: TopicsSelect<false> | TopicsSelect<true>;
+    blogPosts: BlogPostsSelect<false> | BlogPostsSelect<true>;
+    instructors: InstructorsSelect<false> | InstructorsSelect<true>;
     workshops: WorkshopsSelect<false> | WorkshopsSelect<true>;
-    clinics: ClinicsSelect<false> | ClinicsSelect<true>;
-    timeSlots: TimeSlotsSelect<false> | TimeSlotsSelect<true>;
+    workshopSessions: WorkshopSessionsSelect<false> | WorkshopSessionsSelect<true>;
     bookings: BookingsSelect<false> | BookingsSelect<true>;
-    repairs: RepairsSelect<false> | RepairsSelect<true>;
     throttle: ThrottleSelect<false> | ThrottleSelect<true>;
-    members: MembersSelect<false> | MembersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -126,31 +127,13 @@ export interface Config {
   widgets: {
     collections: CollectionsWidget;
   };
-  user: User | Member;
+  user: User;
   jobs: {
     tasks: unknown;
     workflows: unknown;
   };
 }
 export interface UserAuthOperations {
-  forgotPassword: {
-    email: string;
-    password: string;
-  };
-  login: {
-    email: string;
-    password: string;
-  };
-  registerFirstUser: {
-    email: string;
-    password: string;
-  };
-  unlock: {
-    email: string;
-    password: string;
-  };
-}
-export interface MemberAuthOperations {
   forgotPassword: {
     email: string;
     password: string;
@@ -261,11 +244,53 @@ export interface Topic {
    */
   slug: string;
   description?: string | null;
+  blogPosts?: {
+    docs?: (number | BlogPost)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
   workshops?: {
     docs?: (number | Workshop)[];
     hasNextPage?: boolean;
     totalDocs?: number;
   };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "blogPosts".
+ */
+export interface BlogPost {
+  id: number;
+  title: string;
+  /**
+   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
+   */
+  slug: string;
+  excerpt: string;
+  content: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  image?: (number | null) | Media;
+  author: string;
+  publishedAt: string;
+  /**
+   * Select one or more topics to help visitors find this article.
+   */
+  topics?: (number | Topic)[] | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -280,26 +305,19 @@ export interface Workshop {
    * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
    */
   slug: string;
+  instructor: number | Instructor;
   level: 'beginner' | 'intermediate';
-  day: 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday' | 'Sunday';
-  /**
-   * Use the 24-hour clock, for example 18:30.
-   */
-  startTime: string;
-  /**
-   * Use the 24-hour clock, for example 20:00. Leave empty if the workshop has none.
-   */
-  endTime?: string | null;
-  /**
-   * Only for a workshop with no end time that must be over by a certain time. Use the 24-hour clock, for example 15:00. Pages show "ends by 15:00".
-   */
-  latestEnd?: string | null;
   price: number;
-  /**
-   * The largest number of people in one workshop.
-   */
-  groupSize: number;
   summary: string;
+  duration: string;
+  location: string;
+  recommendedFor: string;
+  learningOutcomes?:
+    | {
+        outcome: string;
+        id?: string | null;
+      }[]
+    | null;
   description?: {
     root: {
       type: string;
@@ -317,35 +335,8 @@ export interface Workshop {
   } | null;
   image?: (number | null) | Media;
   topics?: (number | Topic)[] | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "clinics".
- */
-export interface Clinic {
-  id: number;
-  name: string;
-  /**
-   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
-   */
-  slug: string;
-  day: 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday' | 'Sunday';
-  /**
-   * Use the 24-hour clock, for example 18:30.
-   */
-  startTime: string;
-  /**
-   * Use the 24-hour clock, for example 17:00.
-   */
-  endTime: string;
-  /**
-   * If your course gave you a personal code for warm-up 4, put it in this summary.
-   */
-  summary: string;
-  timeSlots?: {
-    docs?: (number | TimeSlot)[];
+  sessions?: {
+    docs?: (number | WorkshopSession)[];
     hasNextPage?: boolean;
     totalDocs?: number;
   };
@@ -354,17 +345,39 @@ export interface Clinic {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "timeSlots".
+ * via the `definition` "instructors".
  */
-export interface TimeSlot {
+export interface Instructor {
   id: number;
-  clinic: number | Clinic;
-  startsAt: string;
+  name: string;
   /**
-   * How many bicycles can be booked in this time slot. The clinic takes 2.
+   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
    */
-  places: number;
-  label?: string | null;
+  slug: string;
+  photo?: (number | null) | Media;
+  biography: string;
+  workshops?: {
+    docs?: (number | Workshop)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "workshopSessions".
+ */
+export interface WorkshopSession {
+  id: number;
+  workshop: number | Workshop;
+  startsAt: string;
+  endsAt: string;
+  capacity: number;
+  /**
+   * Leave empty to use the workshop location.
+   */
+  location?: string | null;
   bookings?: {
     docs?: (number | Booking)[];
     hasNextPage?: boolean;
@@ -379,62 +392,19 @@ export interface TimeSlot {
  */
 export interface Booking {
   id: number;
+  workshopSession: number | WorkshopSession;
+  firstName: string;
+  lastName: string;
   /**
-   * The clinic time slot this booking is for.
+   * Stored as first name + last name for the course check.
    */
-  timeSlot: number | TimeSlot;
   name: string;
   email: string;
   note?: string | null;
   /**
-   * The member who was logged in when they booked (members' area only).
-   */
-  member?: (number | null) | Member;
-  /**
-   * Filled in by the booking form. It stops the same form from saving two bookings.
+   * Prevents the same booking form from being saved twice.
    */
   requestId?: string | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * Accounts for the optional members' area: test data only. Members see their own bookings at /account.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "members".
- */
-export interface Member {
-  id: number;
-  name?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  email: string;
-  resetPasswordToken?: string | null;
-  resetPasswordExpiration?: string | null;
-  salt?: string | null;
-  hash?: string | null;
-  resetPasswordRequestedAt?: string | null;
-  loginAttempts?: number | null;
-  lockUntil?: string | null;
-  sessions?:
-    | {
-        id: string;
-        createdAt?: string | null;
-        expiresAt: string;
-      }[]
-    | null;
-  password?: string | null;
-  collection: 'members';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "repairs".
- */
-export interface Repair {
-  id: number;
-  name: string;
-  price: number;
-  description?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -489,43 +459,34 @@ export interface PayloadLockedDocument {
         value: number | Topic;
       } | null)
     | ({
+        relationTo: 'blogPosts';
+        value: number | BlogPost;
+      } | null)
+    | ({
+        relationTo: 'instructors';
+        value: number | Instructor;
+      } | null)
+    | ({
         relationTo: 'workshops';
         value: number | Workshop;
       } | null)
     | ({
-        relationTo: 'clinics';
-        value: number | Clinic;
-      } | null)
-    | ({
-        relationTo: 'timeSlots';
-        value: number | TimeSlot;
+        relationTo: 'workshopSessions';
+        value: number | WorkshopSession;
       } | null)
     | ({
         relationTo: 'bookings';
         value: number | Booking;
       } | null)
     | ({
-        relationTo: 'repairs';
-        value: number | Repair;
-      } | null)
-    | ({
         relationTo: 'throttle';
         value: number | Throttle;
-      } | null)
-    | ({
-        relationTo: 'members';
-        value: number | Member;
       } | null);
   globalSlug?: string | null;
-  user:
-    | {
-        relationTo: 'users';
-        value: number | User;
-      }
-    | {
-        relationTo: 'members';
-        value: number | Member;
-      };
+  user: {
+    relationTo: 'users';
+    value: number | User;
+  };
   updatedAt: string;
   createdAt: string;
 }
@@ -535,15 +496,10 @@ export interface PayloadLockedDocument {
  */
 export interface PayloadPreference {
   id: number;
-  user:
-    | {
-        relationTo: 'users';
-        value: number | User;
-      }
-    | {
-        relationTo: 'members';
-        value: number | Member;
-      };
+  user: {
+    relationTo: 'users';
+    value: number | User;
+  };
   key?: string | null;
   value?:
     | {
@@ -632,6 +588,36 @@ export interface TopicsSelect<T extends boolean = true> {
   name?: T;
   slug?: T;
   description?: T;
+  blogPosts?: T;
+  workshops?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "blogPosts_select".
+ */
+export interface BlogPostsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  excerpt?: T;
+  content?: T;
+  image?: T;
+  author?: T;
+  publishedAt?: T;
+  topics?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "instructors_select".
+ */
+export interface InstructorsSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  photo?: T;
+  biography?: T;
   workshops?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -643,44 +629,36 @@ export interface TopicsSelect<T extends boolean = true> {
 export interface WorkshopsSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
+  instructor?: T;
   level?: T;
-  day?: T;
-  startTime?: T;
-  endTime?: T;
-  latestEnd?: T;
   price?: T;
-  groupSize?: T;
   summary?: T;
+  duration?: T;
+  location?: T;
+  recommendedFor?: T;
+  learningOutcomes?:
+    | T
+    | {
+        outcome?: T;
+        id?: T;
+      };
   description?: T;
   image?: T;
   topics?: T;
+  sessions?: T;
   updatedAt?: T;
   createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "clinics_select".
+ * via the `definition` "workshopSessions_select".
  */
-export interface ClinicsSelect<T extends boolean = true> {
-  name?: T;
-  slug?: T;
-  day?: T;
-  startTime?: T;
-  endTime?: T;
-  summary?: T;
-  timeSlots?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "timeSlots_select".
- */
-export interface TimeSlotsSelect<T extends boolean = true> {
-  clinic?: T;
+export interface WorkshopSessionsSelect<T extends boolean = true> {
+  workshop?: T;
   startsAt?: T;
-  places?: T;
-  label?: T;
+  endsAt?: T;
+  capacity?: T;
+  location?: T;
   bookings?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -690,23 +668,13 @@ export interface TimeSlotsSelect<T extends boolean = true> {
  * via the `definition` "bookings_select".
  */
 export interface BookingsSelect<T extends boolean = true> {
-  timeSlot?: T;
+  workshopSession?: T;
+  firstName?: T;
+  lastName?: T;
   name?: T;
   email?: T;
   note?: T;
-  member?: T;
   requestId?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "repairs_select".
- */
-export interface RepairsSelect<T extends boolean = true> {
-  name?: T;
-  price?: T;
-  description?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -718,30 +686,6 @@ export interface ThrottleSelect<T extends boolean = true> {
   key?: T;
   updatedAt?: T;
   createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "members_select".
- */
-export interface MembersSelect<T extends boolean = true> {
-  name?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  email?: T;
-  resetPasswordToken?: T;
-  resetPasswordExpiration?: T;
-  salt?: T;
-  hash?: T;
-  resetPasswordRequestedAt?: T;
-  loginAttempts?: T;
-  lockUntil?: T;
-  sessions?:
-    | T
-    | {
-        id?: T;
-        createdAt?: T;
-        expiresAt?: T;
-      };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

@@ -1,20 +1,17 @@
 // What GET /api/course-check answers (src/app/api/course-check/route.ts), as agreed with the course's
 // checkers in docs/COURSE-CHECK-CONTRACT.md. The rules without the database are in courseCheck.ts.
-import { getPayload, type CollectionSlug, type Payload, type Where } from 'payload'
+import { getPayload, type Payload } from 'payload'
 import config from '@/payload.config'
 import { courseCheckConfig } from '@/course-check.config'
 import { allowRequest, clientKey } from '@/tasks/book-slot/guards'
 import {
   answer,
   containsToken,
-  countRepairs,
-  hasRepairsRelation,
   isOwnCollection,
   manyToManyLinks,
   newestRecord,
   readCode,
   readInclude,
-  readWhatToBring,
   teamSection,
   TEMPLATE_COLLECTIONS,
   usableNameField,
@@ -22,7 +19,6 @@ import {
   type CourseCheckAnswer,
   type CourseCheckConfig,
   type CourseCheckTeamAnswer,
-  type FieldShape,
   type NewestRecord,
   type TeamCollection,
   type TeamSection,
@@ -35,10 +31,6 @@ const LIMIT = 30
 const WINDOW_MINUTES = 1
 // How many records each database read fetches at a time while looking for a match.
 const PAGE_SIZE = 50
-
-// The starter's two collections the warm-up checks read (W4-W6).
-const CLINICS = 'clinics' as CollectionSlug
-const BOOKINGS = 'bookings' as CollectionSlug
 
 // Every answer, the errors too: no browser, proxy or CDN may keep a copy, so each check reads the
 // site as it is at that moment.
@@ -92,87 +84,11 @@ export async function courseCheckResponse(
 }
 
 /**
- * The answer for one code, or for the whole site when `code` is null.
- *
- * It reads with overrideAccess: true, because bookings are private (only editors may read them). That
- * is safe here: nothing of a booking leaves this function except a yes or no, and of a clinic only its
- * public "What to bring" list. answer() builds the body from exactly three keys.
- *
- * A site without the starter's clinics or bookings collection (a team that removed or renamed them for
- * its own model) has no warm-up clinic or booking to find: it answers "no clinic, no list, no booking"
- * (docs/COURSE-CHECK-CONTRACT.md), and the team section still answers from src/course-check.config.ts.
- * The two collections are looked up by name, not through the generated types, so this file still
- * compiles on such a site.
+ * Bayana has no clinic/repair warm-up task. Keep the stable three-key response expected by the
+ * course endpoint, and report the actual workshop booking under the `team` transactional section.
  */
-export async function findAnswer(payload: Payload, code: string | null): Promise<CourseCheckAnswer> {
-  const collections = payload.collections as Partial<Record<string, { config: { flattenedFields: unknown } }>>
-  const clinics = collections[CLINICS]
-  const bookings = collections[BOOKINGS]
-  if (!clinics || !bookings) return answer(false, null, false)
-  const clinicFields = clinics.config.flattenedFields as readonly FieldShape[]
-  const bookingFields = bookings.config.flattenedFields as readonly FieldShape[]
-
-  const clinic = await newestClinic(payload, code)
-  const booking = hasRepairsRelation(bookingFields) ? await bookingWithTwoRepairs(payload, code) : false
-  return answer(clinic !== null, clinic === null ? null : readWhatToBring(clinic, clinicFields), booking)
-}
-
-/**
- * The most recently updated clinic whose summary contains the code (any clinic when `code` is null),
- * or null. The database finds the clinics whose summary holds the code anywhere (`like` ignores
- * case); containsToken then keeps only those where it stands as a whole token.
- */
-async function newestClinic(payload: Payload, code: string | null): Promise<Record<string, unknown> | null> {
-  // Only the fields the answer needs. Before W5 the clinics have no whatToBring: Payload then leaves it
-  // out, and readWhatToBring answers null.
-  const select = { summary: true, whatToBring: true }
-  const where: Where = code === null ? {} : { summary: { like: code } }
-  for (let page = 1; ; page++) {
-    const result = await payload.find({
-      collection: CLINICS,
-      where,
-      select: select as never,
-      sort: ['-updatedAt', '-id'],
-      limit: PAGE_SIZE,
-      page,
-      depth: 0,
-      overrideAccess: true,
-    })
-    const docs = result.docs as unknown as Record<string, unknown>[]
-    const match = docs.find((clinic) => code === null || containsToken(String(clinic.summary ?? ''), code))
-    if (match) return match
-    if (!result.hasNextPage) return null
-  }
-}
-
-/**
- * Does some booking whose name contains the code (any booking when `code` is null) link to 2 or more
- * repairs?
- *
- * What it costs: with a code, the database returns only the bookings whose name holds it, usually one
- * or two. Without a code, it reads the bookings 50 at a time, each with only its name and its repairs'
- * ids, until one has two repairs, at worst every booking. That is fine here: a practice site holds a
- * few dozen bookings, it stops at the first match, and the rate limit allows one address 30 checks a
- * minute at most.
- */
-async function bookingWithTwoRepairs(payload: Payload, code: string | null): Promise<boolean> {
-  const where: Where = code === null ? {} : { name: { like: code } }
-  for (let page = 1; ; page++) {
-    const result = await payload.find({
-      collection: BOOKINGS,
-      where,
-      // The name to confirm the code, and the repairs' ids: nothing else of the booking is read.
-      select: { name: true, repairs: true } as never,
-      sort: 'id',
-      limit: PAGE_SIZE,
-      page,
-      depth: 0,
-      overrideAccess: true,
-    })
-    const docs = result.docs as unknown as Record<string, unknown>[]
-    if (docs.some((booking) => (code === null || containsToken(String(booking.name ?? ''), code)) && countRepairs(booking) >= 2)) return true
-    if (!result.hasNextPage) return false
-  }
+export async function findAnswer(_payload: Payload, _code: string | null): Promise<CourseCheckAnswer> {
+  return answer(false, null, false)
 }
 
 /**

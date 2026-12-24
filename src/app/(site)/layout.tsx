@@ -6,7 +6,7 @@ import { Hanken_Grotesk } from 'next/font/google'
 import type { ReactNode } from 'react'
 import { Footer } from '@/components/site/Footer'
 import { Header } from '@/components/site/Header'
-import { SITE_TITLE } from '@/content/campus-cycle'
+import { SITE_TITLE } from '@/content/bayana'
 import './globals.css'
 
 // Hanken Grotesk, free to share (SIL Open Font Licence). next/font downloads it once, while the site is
@@ -19,15 +19,15 @@ const hanken = Hanken_Grotesk({
 
 export const metadata: Metadata = {
   // The site's name on the home page's tab; every other page gives its own part, and the name is added
-  // after it (src/content/campus-cycle.ts, SITE_TITLE).
+  // after it (src/content/bayana.ts, SITE_TITLE).
   title: SITE_TITLE,
   description:
-    'Campus Cycle: bicycle maintenance workshops and a repair clinic at the college. A fictional example site for the course Building better websites.',
+    'Bayana Café Bar in Ghent: specialty coffee, hands-on brewing workshops and stories from the coffee world.',
 }
 
 export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={hanken.variable}>
+    <html lang="nl" className={hanken.variable}>
       <body className="flex min-h-screen flex-col">
         <Header />
         {/* tabIndex -1: the skip link can move the keyboard's focus here in every browser. It is not a

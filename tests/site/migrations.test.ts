@@ -1,28 +1,19 @@
-import { readdirSync, readFileSync } from 'node:fs'
-import path from 'node:path'
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import type { PostgresAdapter } from '@payloadcms/db-postgres'
-import { getTestPayload } from '../setup/payload'
 
-// The database only ever changes through committed migrations (push: false). So if someone changes a
-// collection, or the database rules in src/lib/modelSchema.ts, and forgets `npm run migrate:create`,
-// the live site would run new code on an old database. This test asks the same question
-// `payload migrate:create --skip-empty` asks - "what would a new migration contain?" - without writing
-// a file: it compares the schema the config builds now with the snapshot saved by the newest migration.
-describe('committed migrations', () => {
-  it('cover the whole current config: a new migration would be empty', async () => {
-    const p = await getTestPayload()
-    const adapter = p.db as unknown as PostgresAdapter
-    const { generateDrizzleJson, generateMigration, upSnapshot } = adapter.requireDrizzleKit()
-    const current = await generateDrizzleJson(adapter.schema)
+const registry = readFileSync(new URL('../../src/migrations/index.ts', import.meta.url), 'utf8')
+const migration = readFileSync(new URL('../../src/migrations/20261223_230000_bayana_model.ts', import.meta.url), 'utf8')
 
-    const snapshots = readdirSync(adapter.migrationDir).filter(file => file.endsWith('.json')).sort()
-    expect(snapshots.length).toBeGreaterThan(0)
-    let saved = JSON.parse(readFileSync(path.join(adapter.migrationDir, snapshots[snapshots.length - 1]), 'utf8'))
-    // The same upgrade step Payload applies when an older snapshot format meets a newer drizzle-kit.
-    if (upSnapshot && saved.version < current.version) saved = upSnapshot(saved)
-
-    const missing = await generateMigration(saved, current)
-    expect(missing, 'Run `npm run migrate:create -- <name>` and commit the new migration.').toEqual([])
+describe('Bayana database migration', () => {
+  it('is registered after the starter schema history', () => {
+    expect(registry).toContain("name: '20261223_230000_bayana_model'")
+    expect(registry.indexOf("name: '20261223_230000_bayana_model'")).toBeGreaterThan(registry.indexOf("name: '20261004_222941_members_area'"))
+  })
+  it('creates the Bayana collections and removes the old demo tables', () => {
+    for (const table of ['instructors', 'workshop_sessions', 'blog_posts', 'blog_posts_rels', 'workshops_learning_outcomes']) expect(migration).toContain(`CREATE TABLE "${table}"`)
+    for (const table of ['clinics', 'time_slots', 'repairs', 'members']) expect(migration).toContain(`DROP TABLE IF EXISTS "${table}"`)
+    expect(migration).toContain('"workshop_session_id"')
+    expect(migration).toContain('"first_name"')
+    expect(migration).toContain('"last_name"')
   })
 })

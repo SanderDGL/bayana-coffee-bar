@@ -1,12 +1,12 @@
-// The places rule: a booking is refused when its time slot has no place left. It runs every time a
+// The places rule: a booking is refused when its workshop session has no place left. It runs every time a
 // booking is saved, whoever saves it: the booking form on the website, or an editor in /admin who
-// moves a booking to another time slot. Which collections it looks at is set in places.ts.
+// moves a booking to another workshop session. Which collections it looks at is set in places.ts.
 import type { CollectionBeforeChangeHook } from 'payload'
 import { APIError } from 'payload'
 import { lockTimeSlot } from '../../lib/slotLock'
 import { PLACES } from './places'
 
-// The booking form shows this message as it is, next to the time slots.
+// The booking form shows this message as it is, next to the workshop sessions.
 export const FULL_MESSAGE = 'This slot is full. Choose another time.'
 
 /**

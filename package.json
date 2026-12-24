@@ -1,7 +1,7 @@
 {
-  "name": "bw-starter-app",
+  "name": "bayana-cafe-bar",
   "version": "1.0.0",
-  "description": "Campus Cycle: the Next.js 16 + Payload 3 course starter students copy.",
+  "description": "Bayana Café Bar: specialty coffee workshops and journal.",
   "license": "MIT",
   "type": "module",
   "engines": {

@@ -10,13 +10,12 @@ import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
 import { Topics } from './collections/Topics'
+import { BlogPosts } from './collections/BlogPosts'
 import { Workshops } from './collections/Workshops'
-import { Clinics } from './collections/Clinics'
-import { TimeSlots } from './collections/TimeSlots'
+import { Instructors } from './collections/Instructors'
+import { WorkshopSessions } from './collections/WorkshopSessions'
 import { Bookings } from './collections/Bookings'
-import { Repairs } from './collections/Repairs'
 import { Throttle } from './collections/Throttle'
-import { Members } from './collections/Members'
 import { SiteFacts } from './globals/SiteFacts'
 import { restrictLinkedDeletion } from './lib/modelSchema'
 import { createFirstAdmin } from './lib/firstAdmin'
@@ -41,7 +40,7 @@ const databaseUrl = databaseEnvironment(process.env).pooledUrl
 // record's lock over a second connection, outside its own transaction, so the two waited for each
 // other forever ("Submitting..." in /admin, then no answer at all). Without transactions on the laptop
 // that cannot happen. The cost, on the laptop only: a save that fails halfway is not undone, and the
-// time slot lock (src/lib/slotLock.ts) stands aside. Reproduced in tests/integration/laptop-database.test.ts.
+// workshop-session lock (src/lib/slotLock.ts) stands aside. Reproduced in tests/integration/laptop-database.test.ts.
 const transactions = databaseTransactions(databaseUrl)
 
 const config = buildConfig({
@@ -51,15 +50,14 @@ const config = buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  // Members: the optional members' area, off unless MEMBERS_AREA=on (src/lib/membersArea.ts).
-  collections: [Users, Media, Pages, Topics, Workshops, Clinics, TimeSlots, Bookings, Repairs, Throttle, Members],
+  collections: [Users, Media, Pages, Topics, BlogPosts, Instructors, Workshops, WorkshopSessions, Bookings, Throttle],
   globals: [SiteFacts],
   plugins: [vercelBlobStorage({
     enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
     collections: { media: true },
     token: process.env.BLOB_READ_WRITE_TOKEN,
     alwaysInsertFields: true,
-    // The plugin's default accepts any signed-in user; members must not gain upload permission.
+    // Only editors may upload files from the admin panel.
     clientUploads: { access: isEditor },
   })],
   editor: lexicalEditor(),
@@ -92,11 +90,7 @@ const config = buildConfig({
   sharp,
 })
 
-// Payload adds a collection of its own, payload-locked-documents, that records which record an editor
-// has open in /admin ("being edited by ..."). Payload lets anyone who is logged in read, make and
-// delete those locks, and with the members' area on, members are logged in too. So a member could see
-// which record each editor has open, lock records, or remove an editor's lock. Here that collection is
-// restricted to editors, like everything else; /admin's own locking runs as the editor, so it still works.
+// Restrict Payload's admin editing locks to editors. The admin interface uses these locks as the editor.
 export default config.then((built) => {
   const locks = built.collections.find((collection) => collection.slug === 'payload-locked-documents')
   if (locks) locks.access = { ...locks.access, create: isEditor, read: isEditor, update: isEditor, delete: isEditor }

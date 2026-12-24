@@ -1,3 +1,4 @@
+import * as migration_20261223_230000_bayana_model from './20261223_230000_bayana_model';
 import * as migration_20260928_082604_initial from './20260928_082604_initial';
 import * as migration_20260928_151841_content_model from './20260928_151841_content_model';
 import * as migration_20261004_165222_site_facts from './20261004_165222_site_facts';
@@ -35,5 +36,10 @@ export const migrations = [
     up: migration_20261004_222941_members_area.up,
     down: migration_20261004_222941_members_area.down,
     name: '20261004_222941_members_area'
+  },
+  {
+    up: migration_20261223_230000_bayana_model.up,
+    down: migration_20261223_230000_bayana_model.down,
+    name: '20261223_230000_bayana_model',
   },
 ];

@@ -41,7 +41,7 @@ const SEED_RUNNER_PATH = fileURLToPath(new URL('./seed.mjs', import.meta.url))
 // `migrate` and `seed` are not in this list: they run scripts/migrate.mjs and scripts/seed.mjs
 // instead of Payload's own commands (see runRunner below).
 const COMMANDS = {
-  dev: 'npx cross-env NODE_OPTIONS=--no-deprecation next dev',
+  dev: 'npx cross-env NODE_OPTIONS=--no-deprecation next dev --webpack',
   'migrate:create': 'npx cross-env NODE_OPTIONS=--no-deprecation payload migrate:create',
 }
 const KNOWN_COMMANDS = new Set([...Object.keys(COMMANDS), 'migrate', 'seed'])
