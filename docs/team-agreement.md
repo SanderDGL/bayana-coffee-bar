@@ -59,7 +59,7 @@ We ask a teammate for a review in the Whatsapp chat, when the author is not sure
 | Member | Date |
 | --- | --- |
 | Norbert | 24 December 2026 |
-| TODO: name | TODO: date |
+| Tibo | 24 December 2026|
 | TODO: name | TODO: date |
 | TODO: name | TODO: date |
 | TODO: name | TODO: date |
