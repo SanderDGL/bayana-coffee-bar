@@ -5,37 +5,12 @@
 // What to change for your own site: the little coffee mark (any lucide-react icon:
 // https://lucide.dev/icons). The site's name is SITE_NAME in src/content/campus-cycle.ts; the menu's
 // links are in MainNav.tsx.
-import { headers } from 'next/headers'
 import Link from 'next/link'
 import { Coffee } from 'lucide-react'
-import { getPayload } from 'payload'
-import { signOut } from '@/app/(site)/account/actions'
-import { Button } from '@/components/ui/button'
 import { SITE_NAME } from '@/content/campus-cycle'
-import { membersAreaOn, signedInMember } from '@/lib/membersArea'
-import config from '@/payload.config'
 import { MainNav } from './MainNav'
 
-/**
- * The optional members' area (src/lib/membersArea.ts): who is logged in, so a member can tell from any
- * page that they are, and log out from there. While the area is off this asks for nothing at all - not
- * the request's headers, and not the database - and the header is exactly what it always was.
- */
-async function loggedInMember() {
-  if (!membersAreaOn()) return null
-  try {
-    return await signedInMember(await getPayload({ config }), await headers())
-  } catch (error) {
-    // The header is on every page: a failed look-up (for example, the database cannot be reached)
-    // must not break them all. The header then shows what it shows to someone who is not logged in.
-    console.error('Could not look up the logged-in member:', error)
-    return null
-  }
-}
-
-export async function Header() {
-  const member = await loggedInMember()
-
+export function Header() {
   return (
     <>
       {/* Hidden until a keyboard user presses Tab: then it is the first thing they reach. */}
@@ -56,16 +31,7 @@ export async function Header() {
             </span>
             {SITE_NAME}
           </Link>
-          {/* A sixth menu link only while the optional members' area is on: "My bookings" for a member
-              who is logged in, "Log in" for everyone else. */}
-          <MainNav account={membersAreaOn()} loggedIn={member !== null} />
-          {member && (
-            // Who is logged in, with the way out next to it, on every page of the site.
-            <form action={signOut} className="flex min-h-11 flex-wrap items-center gap-3">
-              <span className="font-semibold">{member.name || member.email}</span>
-              <Button type="submit" variant="secondary">Log out</Button>
-            </form>
-          )}
+          <MainNav />
         </div>
       </header>
     </>

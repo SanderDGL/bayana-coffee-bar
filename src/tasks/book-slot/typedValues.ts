@@ -4,5 +4,11 @@ import type { BookingValues } from './createBooking'
 
 export function typedValues(formData: FormData): BookingValues {
   const text = (name: string) => String(formData.get(name) ?? '')
-  return { timeSlot: text('timeSlot'), name: text('name'), email: text('email'), note: text('note'), repairs: formData.getAll('repairs').map(String) }
+  return {
+    workshopSession: text('workshopSession'),
+    firstName: text('firstName'),
+    lastName: text('lastName'),
+    email: text('email'),
+    note: text('note'),
+  }
 }

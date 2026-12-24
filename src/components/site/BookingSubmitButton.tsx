@@ -20,7 +20,7 @@ export function BookingSubmitButton() {
         disabled={pending}
         className="disabled:cursor-wait disabled:opacity-100 disabled:hover:border-ink disabled:hover:bg-ink"
       >
-        {pending ? 'Saving your booking…' : 'Book this slot'}
+        {pending ? 'Saving your booking…' : 'Book my place'}
       </Button>
       {/* A polite status region: a screen reader reads out the change when it has finished speaking. */}
       <p role="status" className="sr-only">

@@ -5,6 +5,8 @@ import * as migration_20261004_173034_latest_end from './20261004_173034_latest_
 import * as migration_20261004_205526_booking_request_id from './20261004_205526_booking_request_id';
 import * as migration_20261004_222941_members_area from './20261004_222941_members_area';
 import * as migration_20261224_102846_remove_example from './20261224_102846_remove_example';
+import * as migration_20261224_114346_remove_clinic_booking from './20261224_114346_remove_clinic_booking';
+import * as migration_20261224_114736_bayana_model from './20261224_114736_bayana_model';
 
 export const migrations = [
   {
@@ -40,6 +42,16 @@ export const migrations = [
   {
     up: migration_20261224_102846_remove_example.up,
     down: migration_20261224_102846_remove_example.down,
-    name: '20261224_102846_remove_example'
+    name: '20261224_102846_remove_example',
+  },
+  {
+    up: migration_20261224_114346_remove_clinic_booking.up,
+    down: migration_20261224_114346_remove_clinic_booking.down,
+    name: '20261224_114346_remove_clinic_booking',
+  },
+  {
+    up: migration_20261224_114736_bayana_model.up,
+    down: migration_20261224_114736_bayana_model.down,
+    name: '20261224_114736_bayana_model'
   },
 ];

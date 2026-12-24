@@ -3,7 +3,7 @@ import type { PostgresAdapterArgs } from '@payloadcms/db-postgres'
 /** Database restrictions cover concurrent requests as well as the friendly collection hooks. */
 export const restrictLinkedDeletion: NonNullable<PostgresAdapterArgs['beforeSchemaInit']>[number] = ({ adapter, schema }) => {
   // Payload normally clears these links on deletion. The course model requires explicit unlinking.
-  for (const [tableName, target] of [['time_slots', 'clinics'], ['bookings', 'time_slots'], ['workshops_rels', 'topics']]) {
+  for (const [tableName, target] of [['workshop_sessions', 'workshops'], ['bookings', 'workshop_sessions'], ['workshops_rels', 'topics'], ['blog_posts_rels', 'topics']]) {
     const table = adapter.rawTables[tableName]
     // A site that removed or renamed one of these example collections (npm run remove-example, or its
     // own model) has no such table: there is nothing to restrict, and the site still starts. Your own
@@ -12,11 +12,11 @@ export const restrictLinkedDeletion: NonNullable<PostgresAdapterArgs['beforeSche
     for (const column of Object.values(table.columns)) {
       if (column.reference?.table === target) {
         column.reference.onDelete = 'restrict'
-        // A time slot without a clinic, or a booking without a time slot, makes no sense, so the
-        // database refuses an empty link too ("not null"). workshops_rels is different: it is Payload's
-        // table of many-to-many links, where one row can hold a link to some OTHER collection instead,
+        // A workshop session without a workshop, or a booking without a workshop session, makes no sense, so the
+        // database refuses an empty link too ("not null"). The _rels tables are different: they are Payload's
+        // tables of many-to-many links, where one row can hold a link to some OTHER collection instead,
         // leaving this column empty on purpose.
-        if (tableName !== 'workshops_rels') column.notNull = true
+        if (!tableName.endsWith('_rels')) column.notNull = true
       }
     }
     for (const key of Object.values(table.foreignKeys ?? {})) {
