@@ -62,4 +62,4 @@ We ask a teammate for a review in the Whatsapp chat, when the author is not sure
 | Tibo | 24 December 2026|
 | Sander | 24 December 2026 |
 | Servaas | 25 December 2026 |
-| TODO: name | TODO: date |
+| Gus | 24 December 2026 |
