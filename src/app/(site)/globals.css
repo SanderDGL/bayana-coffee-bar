@@ -6,8 +6,8 @@
  * --color-ink gives text-ink, bg-ink and border-ink; --spacing-section gives py-section; and so on.
  *
  *   Example 1, change the accent: the solid offset behind framed items and the marker on the page you
- *   are on use --color-brand. Make it coral instead of mint:
- *       --color-brand: var(--color-coral);
+ *   are on use --color-brand. Make it terracotta instead of sage:
+ *       --color-brand: var(--color-terracotta);
  *
  *   Example 2, change the heading font: in src/app/(site)/layout.tsx, load a second font from
  *   next/font/google (for example Fraunces, with variable: '--font-fraunces'), add its .variable to the
@@ -16,8 +16,8 @@
  *
  * What the groups are for:
  * - Colour. The colours of the course "Building better websites": navy ink for text and frames, a white
- *   canvas, blue for links and the keyboard focus ring, and four bright accents (mint, purple, coral,
- *   yellow) with a lighter "tint" and an even lighter "wash" each. Text on a coloured background stays
+ *   canvas, blue for links and the keyboard focus ring, and four bright accents (sage, forest, terracotta,
+ *   sand) with a lighter "tint" and an even lighter "wash" each. Text on a coloured background stays
  *   navy: the bright accents mark parts and states; they are never the colour of running text, because
  *   most of them are too light to read on white.
  * - States. success, warning, error and info each have a colour and a light background. A state is
@@ -39,42 +39,48 @@
 @import 'tailwindcss';
 
 @theme {
-  /* Colour: the course palette */
-  --color-ink: #001c54;
-  --color-ink-soft: #46597a;
-  --color-canvas: #ffffff;
-  --color-line: #cdd5e4;
-  --color-link: #0d51d7;
-  --color-focus: #0d51d7;
-  --color-blue-tint: #eaf0fd;
+  /* Bayana Café Bar: warm, natural and Scandinavian-inspired palette. */
+  --color-ink: #263B2A;
+  --color-ink-soft: #596653;
+  --color-canvas: #F7F3EA;
+  --color-card: #FFF9F0;
+  --color-line: #D8CCBB;
+  --color-link: #263B2A;
+  --color-focus: #B87960;
 
-  --color-mint: #33dfc8;
-  --color-mint-tint: #b5ebe4;
-  --color-mint-wash: #e4fbf8;
-  --color-purple: #705bfe;
-  --color-purple-tint: #ccc2ff;
-  --color-purple-wash: #f1eeff;
-  --color-coral: #ff6868;
-  --color-coral-tint: #ffb5b5;
-  --color-coral-wash: #fff0f0;
-  --color-yellow: #ffcf11;
-  --color-yellow-tint: #ffeeac;
-  --color-yellow-wash: #fff9df;
+  --color-oat: #E8D2B8;
+  --color-oat-tint: #F0E3D3;
+  --color-oat-wash: #F7F0E7;
 
-  /* The site's signature colour: offsets behind framed items, the marker on the current page. */
-  --color-brand: var(--color-mint);
+  --color-forest: #263B2A;
+  --color-forest-tint: #D5DED2;
+  --color-forest-wash: #EDF1EA;
 
-  /* States: a colour for marks, a light background for boxes. The text on them stays ink. */
-  --color-success: var(--color-mint);
-  --color-success-wash: var(--color-mint-wash);
-  --color-warning: var(--color-yellow);
-  --color-warning-wash: var(--color-yellow-wash);
-  --color-error: var(--color-coral);
-  --color-error-wash: var(--color-coral-wash);
-  --color-info: var(--color-link);
-  --color-info-wash: var(--color-blue-tint);
+  --color-sage: #AEB99A;
+  --color-sage-tint: #DCE3D3;
+  --color-sage-wash: #F1F4ED;
 
-  /* Type: next/font (in layout.tsx) puts the font's real name in --font-hanken-grotesk. */
+  --color-sand: #D9C5A5;
+  --color-sand-tint: #E9DDC9;
+  --color-sand-wash: #F6F1E8;
+
+  --color-terracotta: #B87960;
+  --color-terracotta-tint: #E6CFC4;
+  --color-terracotta-wash: #F5ECE7;
+
+  --color-brand: var(--color-forest);
+
+  /* Functional states use the new palette while retaining their meaning. */
+  --color-success: var(--color-sage);
+  --color-success-wash: var(--color-sage-wash);
+  --color-warning: var(--color-sand);
+  --color-warning-wash: var(--color-sand-wash);
+  --color-error: var(--color-terracotta);
+  --color-error-wash: var(--color-terracotta-wash);
+  --color-info: var(--color-forest);
+  --color-info-wash: var(--color-forest-wash);
+
+  /* Typography */
   --font-heading: var(--font-hanken-grotesk), system-ui, sans-serif;
   --font-body: var(--font-hanken-grotesk), system-ui, sans-serif;
   --font-sans: var(--font-body);
@@ -114,7 +120,6 @@
   --focus-width: 3px;
   --focus-offset: 3px;
 }
-
 /*
  * shadcn/ui's own colour names, pointing at the tokens above. The parts in src/components/ui use our
  * names directly; this block makes any part you add later with `npx shadcn add` match the site too.
@@ -128,11 +133,11 @@
   --color-popover-foreground: var(--color-ink);
   --color-primary: var(--color-ink);
   --color-primary-foreground: var(--color-canvas);
-  --color-secondary: var(--color-blue-tint);
+  --color-secondary: var(--color-oat-wash);
   --color-secondary-foreground: var(--color-ink);
-  --color-muted: var(--color-blue-tint);
+  --color-muted: var(--color-oat-wash);
   --color-muted-foreground: var(--color-ink-soft);
-  --color-accent: var(--color-blue-tint);
+  --color-accent: var(--color-oat-wash);
   --color-accent-foreground: var(--color-ink);
   --color-destructive: var(--color-error);
   --color-border: var(--color-line);
@@ -140,7 +145,7 @@
   --color-ring: var(--color-focus);
 }
 
-/* A framed item: a thin navy frame, rounded corners and a solid offset (offset-mint, offset-purple...). */
+/* A framed item: a thin navy frame, rounded corners and a solid offset (offset-sage, offset-forest...). */
 @utility framed {
   border: var(--frame-width) solid var(--color-ink);
   border-radius: var(--radius-frame);
@@ -148,7 +153,7 @@
   box-shadow: var(--offset-size) var(--offset-size) 0 0 var(--offset-color, var(--color-brand));
 }
 
-/* The colour of a framed item's offset: offset-mint, offset-purple, offset-coral, offset-yellow... */
+/* The colour of a framed item's offset: offset-sage, offset-forest, offset-terracotta, offset-sand... */
 @utility offset-* {
   --offset-color: --value(--color-*);
 }
@@ -199,7 +204,7 @@
   }
 
   ::selection {
-    background-color: var(--color-mint-tint);
+    background-color: var(--color-sage-tint);
     color: var(--color-ink);
   }
 

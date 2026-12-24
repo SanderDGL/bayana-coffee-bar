@@ -10,23 +10,23 @@ const badgeVariants = cva(
   {
     variants: {
       tone: {
-        mint: 'bg-mint-tint',
-        purple: 'bg-purple-tint',
-        coral: 'bg-coral-tint',
-        yellow: 'bg-yellow-tint',
-        blue: 'bg-blue-tint',
+        sage: 'bg-sage-tint',
+        forest: 'bg-forest-tint',
+        terracotta: 'bg-terracotta-tint',
+        sand: 'bg-sand-tint',
+        oat: 'bg-oat-wash',
         outline: 'border-[1.5px] border-ink bg-canvas leading-[1.3rem]',
       },
     },
     defaultVariants: {
-      tone: 'blue',
+      tone: 'oat',
     },
   },
 )
 
 function Badge({
   className,
-  tone = 'blue',
+  tone = 'oat',
   asChild = false,
   ...props
 }: React.ComponentProps<'span'> & VariantProps<typeof badgeVariants> & { asChild?: boolean }) {

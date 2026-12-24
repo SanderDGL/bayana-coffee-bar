@@ -43,7 +43,7 @@ export default async function TopicPage({ params }: Props) {
   return (
     <div className="pb-6">
       <ParentLink href="/blog" label="Blog" current={topic.name} />
-      <PageTitle title={topic.name} intro={topic.description} tone="purple" className="mt-3 sm:mt-4" />
+      <PageTitle title={topic.name} intro={topic.description} tone="forest" className="mt-3 sm:mt-4" />
       <div className="grid gap-section">
         <section aria-labelledby="articles" className="grid gap-block">
           <h2 id="articles" className="text-2xl">{articles.length === 0 ? 'No articles about this yet' : `Articles about ${topic.name}`}</h2>
@@ -51,7 +51,7 @@ export default async function TopicPage({ params }: Props) {
             <ul className="grid gap-block md:grid-cols-2">
               {articles.map((article) => (
                 <li key={article.id} className="grid">
-                  <FramedCard title={article.title} href={`/blog/${article.slug}`} accent="purple">
+                  <FramedCard title={article.title} href={`/blog/${article.slug}`} accent="forest">
                     <p>{article.excerpt}</p>
                     <p className="text-ink-soft">{formatDate(article.publishedAt)}</p>
                   </FramedCard>
@@ -67,7 +67,7 @@ export default async function TopicPage({ params }: Props) {
             <ul className="grid gap-block md:grid-cols-2">
               {workshops.map((workshop) => (
                 <li key={workshop.id} className="grid">
-                  <FramedCard title={workshop.title} href={`/workshops/${workshop.slug}`} accent="mint">
+                  <FramedCard title={workshop.title} href={`/workshops/${workshop.slug}`} accent="sage">
                     <p>{workshop.summary}</p>
                     <p className="font-semibold">{formatPrice(workshop.price)}</p>
                   </FramedCard>

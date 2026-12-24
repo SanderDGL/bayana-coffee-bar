@@ -47,7 +47,7 @@ export function MainNav() {
                   'flex min-h-11 items-center rounded-control px-3 font-semibold text-ink no-underline focus-visible:outline-offset-6',
                   current
                     ? 'framed rounded-control font-bold [--offset-size:4px]'
-                    : 'border-2 border-transparent hover:bg-blue-tint',
+                    : 'border-2 border-transparent hover:bg-oat-wash',
                 )}
               >
                 {label}

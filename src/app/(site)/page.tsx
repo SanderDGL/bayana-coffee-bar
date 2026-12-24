@@ -68,7 +68,7 @@ export default async function HomePage() {
           <ul className="grid gap-block md:grid-cols-3">
             {articles.map((article) => (
               <li key={article.id} className="grid">
-                <FramedCard title={article.title} href={`/blog/${article.slug}`} accent="purple">
+                <FramedCard title={article.title} href={`/blog/${article.slug}`} accent="forest">
                   <p>{article.excerpt}</p>
                   <p className="text-ink-soft">{formatDate(article.publishedAt)}</p>
                 </FramedCard>

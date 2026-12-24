@@ -26,7 +26,7 @@ export function Header() {
             href="/"
             className="flex min-h-11 items-center gap-3 font-heading text-xl font-black text-ink no-underline"
           >
-            <span className="framed grid size-10 place-items-center rounded-control bg-yellow-tint [--offset-size:3px]">
+            <span className="framed grid size-10 place-items-center rounded-control bg-sand-tint [--offset-size:3px]">
               <Coffee aria-hidden="true" className="size-6" strokeWidth={2.25} />
             </span>
             {SITE_NAME}

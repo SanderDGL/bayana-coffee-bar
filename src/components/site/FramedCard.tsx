@@ -13,16 +13,16 @@ type FramedCardProps = {
   title: string
   href?: string
   image?: { src: string; alt: string } | null
-  accent?: 'mint' | 'purple' | 'coral' | 'yellow'
+  accent?: 'sage' | 'forest' | 'terracotta' | 'sand'
   // The title's heading level: h2 when the cards are the page's main list, h3 under another heading.
   headingLevel?: 'h2' | 'h3'
   children?: ReactNode
   className?: string
 }
 
-const OFFSETS = { mint: 'offset-mint', purple: 'offset-purple', coral: 'offset-coral', yellow: 'offset-yellow' }
+const OFFSETS = { sage: 'offset-sage', forest: 'offset-forest', terracotta: 'offset-terracotta', sand: 'offset-sand' }
 
-export function FramedCard({ title, href, image, accent = 'mint', headingLevel = 'h3', children, className }: FramedCardProps) {
+export function FramedCard({ title, href, image, accent = 'sage', headingLevel = 'h3', children, className }: FramedCardProps) {
   const Heading = headingLevel
   return (
     <article className={cn('framed grid overflow-hidden', image && 'sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]', OFFSETS[accent], className)}>
