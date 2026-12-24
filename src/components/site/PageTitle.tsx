@@ -9,7 +9,7 @@ import Image from 'next/image'
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
-const TONES = { sage: 'bg-sage-wash', oat: 'bg-oat-wash', forest: 'bg-forest-wash', sand: 'bg-sand-wash' }
+const TONES = { sage: 'bg-sage-wash', oat: 'bg-oat', forest: 'bg-forest-wash', sand: 'bg-sand-wash' }
 
 type PageTitleProps = {
   title: string
@@ -24,7 +24,7 @@ type PageTitleProps = {
   className?: string
 }
 
-export function PageTitle({ title, intro, tone = 'sage', image, imageAccent = 'terracotta', children, className }: PageTitleProps) {
+export function PageTitle({ title, intro, tone = 'oat', image, imageAccent = 'terracotta', children, className }: PageTitleProps) {
   return (
     <header
       className={cn(
@@ -35,8 +35,8 @@ export function PageTitle({ title, intro, tone = 'sage', image, imageAccent = 't
       )}
     >
       <div className="grid gap-4">
-        <h1 className="max-w-[22ch] text-3xl">{title}</h1>
-        {intro && <p className="max-w-(--container-reading) text-lg">{intro}</p>}
+        <h1 className="max-w-[22ch] text-3xl text-forest">{title}</h1>
+        {intro && <p className="max-w-(--container-reading) text-lg text-forest">{intro}</p>}
         {children}
       </div>
       {image && (
