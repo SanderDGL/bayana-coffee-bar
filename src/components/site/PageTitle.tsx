@@ -1,4 +1,4 @@
-// What this is: the title at the top of an ordinary page (About, Contact, the clinic list...), in a
+// What this is: the title at the top of an ordinary page (About, Contact, the workshop list...), in a
 // light coloured panel, with an optional sentence below it that says what the page is for and an
 // optional picture on the right (below the text on phones). Every page has exactly one <h1>: this
 // one (the home page uses Hero instead).
@@ -16,7 +16,7 @@ type PageTitleProps = {
   intro?: string | null
   tone?: keyof typeof TONES
   image?: { src: string; alt: string } | null
-  // The colour of the picture's offset: coral for the clinic, purple for the workshops.
+  // The colour of the picture's offset: coral or purple.
   imageAccent?: 'coral' | 'purple'
   // Optional small things under the intro, for example badges.
   children?: ReactNode

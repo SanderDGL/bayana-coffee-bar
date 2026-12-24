@@ -58,24 +58,24 @@ export function requireExistingRelation(field: string, collection: CollectionSlu
   }
 }
 
-/** A time slot may not get fewer places than it already has bookings. */
+/** A session may not get fewer places than it already has bookings. */
 export const preventCapacityReduction: CollectionBeforeChangeHook = async ({ data, operation, originalDoc, req }) => {
-  if (operation !== 'update' || data.places === undefined) return data
-  // Payload runs every save inside a database transaction. Locking the slot's row first means a booking
+  if (operation !== 'update' || data.capacity === undefined) return data
+  // Payload runs every save inside a database transaction. Locking the session's row first means a booking
   // being saved at this same moment has to wait for us (or we for it), so the count below is still true
   // when this change is saved. lockTimeSlot refuses to run without that transaction.
-  await lockTimeSlot(req, originalDoc.id)
+  await lockTimeSlot(req, originalDoc.id, 'workshopSessions')
   const taken = await req.payload.count({
     collection: 'bookings',
-    where: { timeSlot: { equals: originalDoc.id } },
+    where: { workshopSession: { equals: originalDoc.id } },
     req,
     overrideAccess: true,
   })
   const booked = taken.totalDocs
   // Places are always at least 1, so this only happens with 2 or more bookings: "bookings" and
   // "places" in the message are always plural.
-  if (Number(data.places) < booked) {
-    throw new APIError(`This time slot already has ${booked} bookings, so it needs at least ${booked} places. Choose a higher number, or move or delete bookings first.`, 400)
+  if (Number(data.capacity) < booked) {
+    throw new APIError(`This workshop session already has ${booked} bookings, so its capacity must be at least ${booked}. Move or delete bookings first.`, 400)
   }
   return data
 }

@@ -2,7 +2,7 @@
 // or a time looks the same everywhere on the site (and you change the format here, once).
 import type { Media } from '@/payload-types'
 
-// The time zone every time on the site is shown in: the clinic's own. The database keeps UTC.
+// The time zone every time on the site is shown in: the café's own. The database keeps UTC.
 export const SITE_TIME_ZONE = 'Europe/Brussels'
 
 /** 15 -> "EUR 15". */
@@ -10,27 +10,11 @@ export function formatPrice(euros: number): string {
   return `EUR ${euros}`
 }
 
-// A space that never breaks a line (a non-breaking space), for words that belong together.
-const KEEP_TOGETHER = '\u00a0'
-
-type When = { day: string; startTime: string; endTime?: string | null; latestEnd?: string | null }
-
 /**
- * When something happens, from its record: "Tuesday 18:30–20:00"; "Saturday from 13:00, ends by 15:00"
- * when it only has a latest end; or "Saturday from 10:00" when the record has no end at all (never
- * make one up).
- */
-export function formatWhen({ day, startTime, endTime, latestEnd }: When): string {
-  if (endTime) return `${day} ${startTime}–${endTime}`
-  // KEEP_TOGETHER: "ends by 15:00" never breaks over two lines in a narrow card.
-  return latestEnd ? `${day} from ${startTime}, ends${KEEP_TOGETHER}by${KEEP_TOGETHER}${latestEnd}` : `${day} from ${startTime}`
-}
-
-/**
- * When a clinic time slot starts, as people in Brussels read it: "Saturday 10 October, 15:00".
+ * When a workshop session starts, as people in Brussels read it: "Saturday 10 October, 15:00".
  * The database keeps every time in UTC (world time), which is 1 hour behind Brussels in winter and 2 in
  * summer, so the stored value is always turned into Brussels time first. The list, the form and the
- * confirmation all use this, so a slot reads the same everywhere.
+ * confirmation all use this, so a session reads the same everywhere.
  */
 export function formatSlotTime(startsAt: string | Date): string {
   const date = new Date(startsAt)
@@ -39,7 +23,23 @@ export function formatSlotTime(startsAt: string | Date): string {
   return `${day}, ${time}`
 }
 
-/** How many places a time slot still has, in words: "2 places left", "1 place left" or "Full". */
+/** When a session starts and ends, in Brussels time: "Saturday 10 October, 10:00–12:00". */
+export function formatSession(startsAt: string, endsAt: string): string {
+  // \u2060 is an invisible character that keeps "10:00–12:00" together on one line on a small screen.
+  return `${formatSlotTime(startsAt)}\u2060–\u2060${formatSlotTime(endsAt).split(', ')[1]}`
+}
+
+/** A date in words, in Brussels time: "1 December 2026". */
+export function formatDate(value: string): string {
+  return new Intl.DateTimeFormat('en-GB', { timeZone: SITE_TIME_ZONE, dateStyle: 'long' }).format(new Date(value))
+}
+
+/** The stored level ("beginner") as users read it ("Beginner"). */
+export function levelLabel(level: string): string {
+  return level.charAt(0).toUpperCase() + level.slice(1)
+}
+
+/** How many places a session still has, in words: "2 places left", "1 place left" or "Full". */
 export function placesLabel(placesLeft: number): string {
   if (placesLeft <= 0) return 'Full'
   return placesLeft === 1 ? '1 place left' : `${placesLeft} places left`

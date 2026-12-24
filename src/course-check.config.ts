@@ -13,7 +13,7 @@
 //   `title`. When the check asks with your team code, it looks only for the newest record whose
 //   name field contains that code. Leave it out if your records have no such field.
 //
-// The starter's own transactional task books a time slot, so it names the bookings collection. A
+// Our transactional task books a workshop session, so it names the bookings collection. A
 // learner working alone can leave this file as it is.
 import type { CourseCheckConfig } from '@/lib/courseCheck'
 

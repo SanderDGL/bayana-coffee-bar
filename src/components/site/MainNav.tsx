@@ -6,9 +6,6 @@
 // fit, and links you can see need no extra tap.
 //
 // What to change for your own site: the LINKS list (the text and where each link goes).
-// With the optional members' area on (src/lib/membersArea.ts), Header.tsx passes `account`, and the menu
-// gets one more link: "My bookings" for a member who is logged in, "Log in" for everyone else. While the
-// area is off the menu is exactly the links below.
 // 'use client' because it asks for the address that is open (usePathname). The server still sends the
 // finished menu as HTML, so it also works without JavaScript.
 import Link from 'next/link'
@@ -17,30 +14,28 @@ import { cn } from '@/lib/utils'
 
 const LINKS = [
   { href: '/', label: 'Home' },
-  { href: '/clinics', label: 'Repair clinic' },
+  { href: '/workshops', label: 'Workshops' },
+  { href: '/blog', label: 'Blog' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ]
 
-const ACCOUNT_LINK = { href: '/account', label: 'My bookings' }
-const LOGIN_LINK = { href: '/account/login', label: 'Log in' }
-
 // "page": this exact page is open. "true": a page inside this part of the site is open, for example
-// one clinic's page under Repair clinic.
+// one workshop's page under Workshops. A topic page belongs to the blog.
 function currentFor(href: string, pathname: string): 'page' | 'true' | undefined {
   if (pathname === href) return 'page'
   if (href === '/') return undefined
   if (pathname.startsWith(`${href}/`)) return 'true'
+  if (href === '/blog' && pathname.startsWith('/topics/')) return 'true'
   return undefined
 }
 
-export function MainNav({ account = false, loggedIn = false }: { account?: boolean; loggedIn?: boolean }) {
+export function MainNav() {
   const pathname = usePathname() ?? ''
-  const links = account ? [...LINKS, loggedIn ? ACCOUNT_LINK : LOGIN_LINK] : LINKS
   return (
     <nav aria-label="Main">
       <ul className="flex flex-wrap gap-x-1 gap-y-2">
-        {links.map(({ href, label }) => {
+        {LINKS.map(({ href, label }) => {
           const current = currentFor(href, pathname)
           return (
             <li key={href}>

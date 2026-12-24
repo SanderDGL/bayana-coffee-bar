@@ -1,16 +1,15 @@
 import type { CollectionConfig } from 'payload'
-import { editorsOnly, editorsOnlyField, editorsOrOwnBookingField, editorsOrOwnBookings, nobody } from '../access'
-import { membersAreaOn } from '../lib/membersArea'
+import { editorsOnly, nobody } from '../access'
 import { requireExistingRelation } from '../lib/modelIntegrity'
 import { checkPlaces } from '../tasks/book-slot/capacity'
 
-// What the check below says when a booking's time slot is deleted while someone is booking it. The
+// What the check below says when a booking's workshop session is deleted while someone is booking it. The
 // booking form (src/tasks/book-slot/createBooking.ts) recognises it by this text, so keep it in this
 // one place.
-export const SLOT_GONE_MESSAGE = 'This time slot no longer exists. Choose another time slot.'
+export const SESSION_GONE_MESSAGE = 'This session no longer exists. Choose another session.'
 
-// One user's booking for one clinic time slot. It holds a name and an e-mail address, so it is private:
-// only editors can see it (and, when the optional members' area is on, the member who made it).
+// One user's booking for one workshop session. It holds a name and an e-mail address, so it is private:
+// only editors can see it.
 export const Bookings: CollectionConfig = {
   slug: 'bookings',
   admin: {
@@ -20,32 +19,40 @@ export const Bookings: CollectionConfig = {
   // the website checks the details and the free places first, then saves the booking itself.
   access: {
     create: nobody,
-    read: editorsOrOwnBookings,
+    read: editorsOnly,
     update: editorsOnly,
     delete: editorsOnly,
   },
   hooks: {
     beforeChange: [
-      requireExistingRelation('timeSlot', 'timeSlots', SLOT_GONE_MESSAGE),
-      // The places rule: no booking in a full time slot, also when an editor moves a booking.
+      requireExistingRelation('workshopSession', 'workshopSessions', SESSION_GONE_MESSAGE),
+      // The full name follows the two name fields, also when an editor corrects one of them.
+      ({ data, originalDoc }) => {
+        const { firstName, lastName } = { ...originalDoc, ...data }
+        return { ...data, name: `${firstName} ${lastName}`.trim() }
+      },
+      // The places rule: no booking in a full session, also when an editor moves a booking.
       checkPlaces,
     ],
   },
   fields: [
-    // Every booking belongs to exactly one time slot.
+    // Every booking belongs to exactly one dated session of a workshop.
     {
-      name: 'timeSlot',
+      name: 'workshopSession',
       type: 'relationship',
-      relationTo: 'timeSlots',
+      relationTo: 'workshopSessions',
       required: true,
-      admin: {
-        description: 'The clinic time slot this booking is for.',
-      },
+      admin: { description: 'The workshop session this booking is for.' },
     },
+    { name: 'firstName', type: 'text', required: true, maxLength: 80 },
+    { name: 'lastName', type: 'text', required: true, maxLength: 80 },
+    // The course's check looks for our team code in this one field (src/course-check.config.ts).
     {
       name: 'name',
+      label: 'Full name',
       type: 'text',
       required: true,
+      admin: { readOnly: true, description: 'Filled in from the first and last name.' },
     },
     {
       name: 'email',
@@ -57,41 +64,6 @@ export const Bookings: CollectionConfig = {
       type: 'textarea',
     },
     // Add new booking fields here.
-
-    // The optional members' area (src/lib/membersArea.ts): the member who was logged in when they
-    // booked. Only the booking form's server code fills it in, from the log-in cookie, never from what
-    // the form sends. Empty for every booking made without logging in, and always while the area is off.
-    {
-      name: 'member',
-      type: 'relationship',
-      relationTo: 'members',
-      // Only the member's id, never the member's record: a booking read anywhere never reads the
-      // members collection, which refuses every request while the area is off.
-      maxDepth: 0,
-      access: {
-        read: editorsOrOwnBookingField,
-        create: editorsOnlyField,
-        update: editorsOnlyField,
-      },
-      admin: {
-        // Out of /admin altogether while the area is off: not on the record, and not in the Columns or
-        // Filters lists of the bookings list either. Getters: they read the setting when Payload asks
-        // for them, not once when this file is loaded.
-        // For developers: /admin reads these three once, when the server starts. After changing
-        // MEMBERS_AREA, restart `npm run dev` (on Vercel: redeploy) before checking /admin.
-        get hidden() {
-          return !membersAreaOn()
-        },
-        get disableListColumn() {
-          return !membersAreaOn()
-        },
-        get disableListFilter() {
-          return !membersAreaOn()
-        },
-        position: 'sidebar',
-        description: "The member who was logged in when they booked (members' area only).",
-      },
-    },
 
     // A random code from the booking form, one per form. When the same form is sent twice (a double
     // click, or a retry after the answer got lost), the second send finds this code and gets the first

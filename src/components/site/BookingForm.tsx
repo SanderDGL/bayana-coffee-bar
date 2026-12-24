@@ -1,7 +1,7 @@
 'use client'
 
-// What this is: the clinic's booking form: choose a time, give a name and an e-mail address, add a
-// note if you like, and press "Book this slot". It runs in the browser ('use client'), so it can show
+// What this is: the workshop's booking form: choose a session, give your name and an e-mail address, add a
+// note if you like, and press "Book my place". It runs in the browser ('use client'), so it can show
 // "Saving your booking…" while the server works and point at the problems when a booking was not
 // saved. The checks and the save happen on the server: src/tasks/book-slot/ (see its README.md).
 //
@@ -17,12 +17,12 @@
 //
 // What to change for your own site: the labels and the words. Keep the hidden fields and the notice.
 import { unstable_rethrow } from 'next/navigation'
-import { createContext, use, useActionState, useEffect, useRef } from 'react'
+import { useActionState, useEffect, useRef } from 'react'
 import { BookingProblem } from '@/components/site/BookingProblem'
 import { BookingSubmitButton } from '@/components/site/BookingSubmitButton'
 import { FieldError } from '@/components/site/FieldError'
 import { Notice } from '@/components/site/Notice'
-import { SlotPicker, type SlotChoice } from '@/components/site/SlotPicker'
+import { SessionPicker, type SessionChoice } from '@/components/site/SessionPicker'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
@@ -32,26 +32,14 @@ import { saveBooking } from '@/tasks/book-slot/saveBooking'
 import { typedValues } from '@/tasks/book-slot/typedValues'
 
 type BookingFormProps = {
-  // The clinic's slug: the server checks that the chosen time belongs to this clinic.
-  clinic: string
-  slots: SlotChoice[]
-  // A random code the clinic page makes for this one form (see requestId in src/collections/Bookings.ts).
+  // The workshop's slug: the server checks that the chosen session belongs to this workshop.
+  workshop: string
+  sessions: SessionChoice[]
+  // A random code the workshop page makes for this one form (see requestId in src/collections/Bookings.ts).
   requestId: string
-  // The member who is logged in, with the optional members' area on (src/lib/membersArea.ts): their
-  // name ('' when their account has none) and their e-mail address, and nothing else. null when the
-  // area is off or nobody is logged in, and then the form is the ordinary one.
-  member?: { name: string; email: string } | null
 }
 
-const EMPTY: BookingValues = { timeSlot: '', name: '', email: '', note: '' }
-
-// What the user sent last time, for every part inside the form. The fields below get it directly; a
-// part in its own function (a group of checkboxes, for example) reads it with useSentValues(), so it
-// can show what the user had chosen when the form comes back.
-export const SentValues = createContext<BookingValues>(EMPTY)
-export function useSentValues(): BookingValues {
-  return use(SentValues)
-}
+const EMPTY: BookingValues = { workshopSession: '', firstName: '', lastName: '', email: '', note: '' }
 
 /**
  * Sends the form to the server (saveBooking). When the server cannot be reached at all (the
@@ -72,16 +60,12 @@ async function sendBooking(previous: BookingResult | null, formData: FormData): 
   }
 }
 
-export function BookingForm(props: BookingFormProps) {
-  const { clinic, slots, requestId, member } = props
+export function BookingForm({ workshop, sessions, requestId }: BookingFormProps) {
   // state: null at first, then the answer of the last send (only failures come back: a saved booking
   // opens the confirmation page instead).
   const [state, formAction] = useActionState(sendBooking, null)
   const failed = state && !state.ok ? state : null
-  // A member who is logged in starts with their own name and e-mail address filled in, and can still
-  // change them; without a name on their account the name field stays empty (never the e-mail address).
-  // After a send that did not save, what they really typed comes back instead.
-  const values = failed?.values ?? (member ? { ...EMPTY, name: member.name, email: member.email } : EMPTY)
+  const values = failed?.values ?? EMPTY
   const errors: Partial<Record<BookingField, string>> = failed?.errors ?? {}
 
   // After a failed send, move the keyboard focus to the box at the top: a screen reader reads it out,
@@ -100,75 +84,74 @@ export function BookingForm(props: BookingFormProps) {
     // noValidate: the server checks every field and explains each problem in words, the same way in
     // every browser, instead of the browser's own small pop-ups.
     <form action={formAction} noValidate className="grid gap-6">
-      {/* Everything inside can read what the user sent last time (useSentValues). */}
-      <SentValues value={values}>
-        {failed && (
-          <div ref={summary} tabIndex={-1} className="rounded-frame">
-            <BookingProblem result={failed} />
-          </div>
-        )}
-
-        {member && (
-          <Notice label="Logged in">
-            <p>{`You are logged in as ${member.name || member.email}. This booking will be saved to your account.`}</p>
-          </Notice>
-        )}
-
-        {/* Not shown: which clinic this is, and the form's random code. */}
-        <input type="hidden" name="clinic" value={clinic} />
-        <input type="hidden" name="requestId" value={requestId} />
-
-        <SlotPicker slots={slots} selected={values.timeSlot} error={errors.timeSlot} />
-
-        <div className="grid gap-2">
-          <Label htmlFor="name">
-            Your name <span className="font-normal text-ink-soft">(required)</span>
-          </Label>
-          {/* scroll-mt-16: a link from the error box scrolls the field into view with its label above. */}
-          <Input id="name" name="name" autoComplete="name" required defaultValue={values.name} className="scroll-mt-16" {...problem('name')} />
-          {errors.name && <FieldError id="name-error">{errors.name}</FieldError>}
+      {failed && (
+        <div ref={summary} tabIndex={-1} className="rounded-frame">
+          <BookingProblem result={failed} />
         </div>
+      )}
 
-        <div className="grid gap-2">
-          <Label htmlFor="email">
-            Your e-mail address <span className="font-normal text-ink-soft">(required)</span>
-          </Label>
-          <Input id="email" name="email" type="email" autoComplete="email" required defaultValue={values.email} className="scroll-mt-16" {...problem('email')} />
-          {errors.email && <FieldError id="email-error">{errors.email}</FieldError>}
-        </div>
+      {/* Not shown: which workshop this is, and the form's random code. */}
+      <input type="hidden" name="workshop" value={workshop} />
+      <input type="hidden" name="requestId" value={requestId} />
 
-        <div className="grid gap-2">
-          <Label htmlFor="note">
-            Note <span className="font-normal text-ink-soft">(optional)</span>
-          </Label>
-          <p id="note-hint" className="text-ink-soft">For example, what is wrong with your bicycle. At most 500 characters.</p>
-          <Textarea
-            id="note"
-            name="note"
-            defaultValue={values.note}
-            className="scroll-mt-28"
-            {...problem('note')}
-            aria-describedby={errors.note ? 'note-hint note-error' : 'note-hint'}
-          />
-          {errors.note && <FieldError id="note-error">{errors.note}</FieldError>}
-        </div>
+      <SessionPicker sessions={sessions} selected={values.workshopSession} error={errors.workshopSession} />
 
-        {/* The trap field: name="extra" is TRAP_FIELD in src/tasks/book-slot/guards.ts (keep the two the
-            same). People never see it, a screen reader skips it (aria-hidden) and Tab never reaches it
-            (tabIndex -1); a program that fills in every field fills this one, and its booking is not
-            saved. It sits off the screen rather than display:none, because some programs skip fields
-            that are switched off that way. After a failed send it is empty again. */}
-        <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
-          <label htmlFor="extra">Leave this field empty</label>
-          <input id="extra" name="extra" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
-        </div>
+      <div className="grid gap-2">
+        <Label htmlFor="firstName">
+          First name <span className="font-normal text-ink-soft">(required)</span>
+        </Label>
+        {/* scroll-mt-16: a link from the error box scrolls the field into view with its label above. */}
+        <Input id="firstName" name="firstName" autoComplete="given-name" required maxLength={80} defaultValue={values.firstName} className="scroll-mt-16" {...problem('firstName')} />
+        {errors.firstName && <FieldError id="firstName-error">{errors.firstName}</FieldError>}
+      </div>
 
-        <Notice>
-          <p>{MADE_UP_DATA_NOTICE}</p>
-        </Notice>
+      <div className="grid gap-2">
+        <Label htmlFor="lastName">
+          Last name <span className="font-normal text-ink-soft">(required)</span>
+        </Label>
+        <Input id="lastName" name="lastName" autoComplete="family-name" required maxLength={80} defaultValue={values.lastName} className="scroll-mt-16" {...problem('lastName')} />
+        {errors.lastName && <FieldError id="lastName-error">{errors.lastName}</FieldError>}
+      </div>
 
-        <BookingSubmitButton />
-      </SentValues>
+      <div className="grid gap-2">
+        <Label htmlFor="email">
+          E-mail address <span className="font-normal text-ink-soft">(required)</span>
+        </Label>
+        <Input id="email" name="email" type="email" autoComplete="email" required defaultValue={values.email} className="scroll-mt-16" {...problem('email')} />
+        {errors.email && <FieldError id="email-error">{errors.email}</FieldError>}
+      </div>
+
+      <div className="grid gap-2">
+        <Label htmlFor="note">
+          Note <span className="font-normal text-ink-soft">(optional)</span>
+        </Label>
+        <p id="note-hint" className="text-ink-soft">For example, which coffee you like to drink. At most 500 characters.</p>
+        <Textarea
+          id="note"
+          name="note"
+          defaultValue={values.note}
+          className="scroll-mt-28"
+          {...problem('note')}
+          aria-describedby={errors.note ? 'note-hint note-error' : 'note-hint'}
+        />
+        {errors.note && <FieldError id="note-error">{errors.note}</FieldError>}
+      </div>
+
+      {/* The trap field: name="extra" is TRAP_FIELD in src/tasks/book-slot/guards.ts (keep the two the
+          same). People never see it, a screen reader skips it (aria-hidden) and Tab never reaches it
+          (tabIndex -1); a program that fills in every field fills this one, and its booking is not
+          saved. It sits off the screen rather than display:none, because some programs skip fields
+          that are switched off that way. After a failed send it is empty again. */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label htmlFor="extra">Leave this field empty</label>
+        <input id="extra" name="extra" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
+      </div>
+
+      <Notice>
+        <p>{MADE_UP_DATA_NOTICE}</p>
+      </Notice>
+
+      <BookingSubmitButton />
     </form>
   )
 }
