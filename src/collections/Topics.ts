@@ -16,12 +16,7 @@ export const Topics: CollectionConfig = {
       preventDependentDeletion(
         'workshops',
         'topics',
-        'This topic is still used by workshops. Remove it from each workshop before deleting the topic.',
-      ),
-      preventDependentDeletion(
-        'blogPosts',
-        'topics',
-        'This topic is still used by blog articles. Remove it from each article before deleting the topic.',
+        'This topic is still used by workshops (see its Workshops list). Remove it from each workshop, then delete the topic.',
       ),
     ],
   },
@@ -36,14 +31,13 @@ export const Topics: CollectionConfig = {
       name: 'description',
       type: 'textarea',
     },
-    // Reverse side of the blog's many-to-many relationship. The links are stored on BlogPosts.
+    // The reverse side of the many-to-many: read from each workshop's "topics".
+    // Nothing is stored twice.
     {
-      name: 'blogPosts',
+      name: 'workshops',
       type: 'join',
-      collection: 'blogPosts',
+      collection: 'workshops',
       on: 'topics',
     },
-    // Kept temporarily while the workshop finder is migrated away from the starter's topic filter.
-    { name: 'workshops', type: 'join', collection: 'workshops', on: 'topics' },
   ],
 }

@@ -11,20 +11,20 @@ type Failure = Extract<BookingResult, { ok: false }>
 export function BookingProblem({ result }: { result: Failure }) {
   if (result.lost) {
     return (
-      // Not "Niet opgeslagen": the booking may have reached the server and been saved.
-      <Notice tone="error" label="Niet bevestigd" role="alert">
-        <p className="font-semibold">We konden de server niet bereiken en kunnen daarom niet bevestigen of je boeking is opgeslagen.</p>
-        <p>{'Check your internet connection and verstuur het formulier opnieuw. Je wordt niet dubbel geboekt.'}</p>
+      // Not "Not saved": the booking may have reached the server and been saved.
+      <Notice tone="error" label="Not confirmed" role="alert">
+        <p className="font-semibold">We could not reach the server, so we cannot say whether your booking was saved.</p>
+        <p>{'Check your internet connection and press "Book this slot" again. You will not be booked twice.'}</p>
       </Notice>
     )
   }
   const errors = Object.entries(result.errors ?? {}) as [BookingField, string][]
   // When the chosen time was full (or gone), its own message is the one item in the list, so the bold
   // line only says that the booking was not saved, instead of saying the same thing twice.
-  const slotOnly = errors.length === 1 && errors[0][0] === 'workshopSession' && errors[0][1] === result.message
+  const slotOnly = errors.length === 1 && errors[0][0] === 'timeSlot' && errors[0][1] === result.message
   return (
-    <Notice tone="error" label="Niet opgeslagen" role="alert">
-      <p className="font-semibold">{slotOnly ? 'Je boeking werd niet opgeslagen.' : result.message}</p>
+    <Notice tone="error" label="Not saved" role="alert">
+      <p className="font-semibold">{slotOnly ? 'Your booking was not saved.' : result.message}</p>
       {errors.length > 0 && (
         <ul className="grid list-disc gap-1 pl-5">
           {errors.map(([field, message]) => (

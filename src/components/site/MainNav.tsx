@@ -6,6 +6,9 @@
 // fit, and links you can see need no extra tap.
 //
 // What to change for your own site: the LINKS list (the text and where each link goes).
+// With the optional members' area on (src/lib/membersArea.ts), Header.tsx passes `account`, and the menu
+// gets a sixth link: "My bookings" for a member who is logged in, "Log in" for everyone else. While the
+// area is off the menu is exactly the five links.
 // 'use client' because it asks for the address that is open (usePathname). The server still sends the
 // finished menu as HTML, so it also works without JavaScript.
 import Link from 'next/link'
@@ -15,10 +18,13 @@ import { cn } from '@/lib/utils'
 const LINKS = [
   { href: '/', label: 'Home' },
   { href: '/workshops', label: 'Workshops' },
-  { href: '/blog', label: 'Journal' },
-  { href: '/about', label: 'Our story' },
+  { href: '/clinics', label: 'Repair clinic' },
+  { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ]
+
+const ACCOUNT_LINK = { href: '/account', label: 'My bookings' }
+const LOGIN_LINK = { href: '/account/login', label: 'Log in' }
 
 // "page": this exact page is open. "true": a page inside this part of the site is open, for example
 // one workshop's page under Workshops (the topic pages belong to Workshops too).
@@ -30,9 +36,9 @@ function currentFor(href: string, pathname: string): 'page' | 'true' | undefined
   return undefined
 }
 
-export function MainNav() {
+export function MainNav({ account = false, loggedIn = false }: { account?: boolean; loggedIn?: boolean }) {
   const pathname = usePathname() ?? ''
-  const links = LINKS
+  const links = account ? [...LINKS, loggedIn ? ACCOUNT_LINK : LOGIN_LINK] : LINKS
   return (
     <nav aria-label="Main">
       <ul className="flex flex-wrap gap-x-1 gap-y-2">

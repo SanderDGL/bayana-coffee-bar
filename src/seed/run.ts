@@ -61,7 +61,7 @@ export async function runSeed(
     return { example: 'skipped', created: 0, skipped: 0 }
   }
 
-  const result = await seed(payload)
+  const result = await seed(payload, { env })
   // Only after a run that finished: a run that stopped halfway is simply run again next time, and then
   // creates only what is still missing.
   await recordExampleAdded(payload)
