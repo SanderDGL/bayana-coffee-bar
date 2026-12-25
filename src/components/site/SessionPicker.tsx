@@ -44,7 +44,7 @@ export function SessionPicker({ sessions, selected, error }: SessionPickerProps)
                 className={cn(
                   'flex min-h-11 cursor-pointer items-start gap-3 rounded-control border-[1.5px] border-ink bg-canvas px-4 py-3',
                   // The chosen session: a thicker frame and a sage wash, besides the filled radio button.
-                  'has-checked:border-2 has-checked:bg-sage-wash',
+                  'has-checked:border-2 has-checked:bg-muted-moss',
                   // The keyboard is on this session: the whole card gets the focus ring.
                   'has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus has-focus-visible:outline-solid',
                   error && 'border-2 bg-error-wash',

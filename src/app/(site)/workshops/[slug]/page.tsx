@@ -84,7 +84,7 @@ export default async function WorkshopPage({ params, searchParams }: Props) {
   return (
     <article className="pb-6">
       <ParentLink href={back} label="Workshops" current={workshop.title} />
-      <PageTitle title={workshop.title} intro={workshop.summary} image={imageFrom(workshop.image)} imageAccent="forest" tone="forest" className="mt-3 sm:mt-4" />
+      <PageTitle title={workshop.title} intro={workshop.summary} image={imageFrom(workshop.image)} tone="forest" className="mt-3 sm:mt-4" />
 
       <div className="grid gap-block lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
         {/* First in the page (a phone shows it first), on the right on wide screens. */}

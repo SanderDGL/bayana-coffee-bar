@@ -9,22 +9,20 @@ import Image from 'next/image'
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
-const TONES = { sage: 'bg-sage-wash', oat: 'bg-oat', forest: 'bg-forest-wash', sand: 'bg-sand-wash' }
+const TONES = { sage: 'bg-muted-moss', oat: 'bg-muted-moss', forest: 'bg-muted-moss', sand: 'bg-muted-moss' }
 
 type PageTitleProps = {
   title: string
   intro?: string | null
   tone?: keyof typeof TONES
   image?: { src: string; alt: string } | null
-  // The colour of the picture's offset: terracotta or forest.
-  imageAccent?: 'terracotta' | 'forest'
   // Optional small things under the intro, for example badges.
   children?: ReactNode
   // For example a smaller top margin when a "Workshops ›" line (ParentLink) sits above the title.
   className?: string
 }
 
-export function PageTitle({ title, intro, tone = 'oat', image, imageAccent = 'terracotta', children, className }: PageTitleProps) {
+export function PageTitle({ title, intro, tone = 'oat', image, children, className }: PageTitleProps) {
   return (
     <header
       className={cn(
@@ -43,7 +41,7 @@ export function PageTitle({ title, intro, tone = 'oat', image, imageAccent = 'te
         <div
           className={cn(
             'framed relative aspect-[3/2] overflow-hidden [--offset-size:8px]',
-            imageAccent === 'forest' ? 'offset-forest' : 'offset-terracotta',
+            'offset-terracotta'
           )}
         >
           <Image src={image.src} alt={image.alt} fill sizes="(min-width: 768px) 24rem, 100vw" className="object-cover" />

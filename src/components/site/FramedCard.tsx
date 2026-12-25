@@ -20,7 +20,7 @@ type FramedCardProps = {
   className?: string
 }
 
-const OFFSETS = { sage: 'offset-sage', forest: 'offset-forest', terracotta: 'offset-terracotta', sand: 'offset-sand' }
+const OFFSETS = { sage: 'offset-terracotta', forest: 'offset-terracotta', terracotta: 'offset-terracotta', sand: 'offset-terracotta' }
 
 export function FramedCard({ title, href, image, accent = 'sage', headingLevel = 'h3', children, className }: FramedCardProps) {
   const Heading = headingLevel
