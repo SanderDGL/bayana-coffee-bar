@@ -68,7 +68,10 @@
   --color-terracotta-tint: #E6CFC4;
   --color-terracotta-wash: #F5ECE7;
 
-  --color-brand: var(--color-forest);
+  --color-muted-moss: #D9DDC7;
+  --color-soft-clay: #E7D7C8;
+
+  --color-brand: var(--color-terracotta);
 
   /* Functional states use the new palette while retaining their meaning. */
   --color-success: var(--color-sage);

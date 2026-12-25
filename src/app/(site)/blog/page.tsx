@@ -37,7 +37,7 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
   return (
     <div className="grid gap-block pb-6">
       <PageTitle title="Blog" intro="Brewing guides, tasting tips and stories about where coffee comes from." tone="forest" className="mb-0" />
-      <form action="/blog" method="get" aria-label="Find an article" className="grid gap-5 rounded-panel bg-oat-wash p-5 sm:p-6 md:grid-cols-[1fr_1fr_auto] md:items-end">
+      <form action="/blog" method="get" aria-label="Find an article" className="grid gap-5 rounded-panel bg-soft-clay p-5 sm:p-6 md:grid-cols-[1fr_1fr_auto] md:items-end">
         <div className="grid gap-2">
           <Label htmlFor="blog-search">Search</Label>
           <Input id="blog-search" name="q" type="search" defaultValue={q} maxLength={100} />

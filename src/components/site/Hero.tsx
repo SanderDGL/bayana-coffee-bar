@@ -28,7 +28,7 @@ export function Hero({ title, text, actions, image }: HeroProps) {
       </div>
       {image && (
         // The frame and its solid offset are the course's look for a featured picture.
-        <div className="framed relative aspect-[4/3] overflow-hidden offset-forest [--offset-size:10px]">
+        <div className="framed relative aspect-[4/3] overflow-hidden offset-terracotta [--offset-size:10px]">
           <Image
             src={image.src}
             alt={image.alt}

@@ -71,7 +71,7 @@ export default async function BookedPage({ params, searchParams }: Props) {
           {/* "Your booking is saved." and the made-up-data notice: src/content/campus-cycle.ts. */}
           <p className="font-semibold">{BOOKING_CONFIRMATION}</p>
         </Notice>
-        <section aria-labelledby="booking" className="framed grid gap-4 p-6 offset-sage">
+        <section aria-labelledby="booking" className="framed grid gap-4 p-6 offset-terracotta">
           <h2 id="booking" className="text-xl">Your booking</h2>
           <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2">
             <dt className="text-ink-soft">Workshop</dt>
