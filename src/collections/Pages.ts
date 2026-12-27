@@ -24,7 +24,7 @@ export const Pages: CollectionConfig = {
     {
       name: 'intro',
       type: 'textarea',
-    },
+    }, { name: 'image', type: 'upload', relationTo: 'media' },
     {
       name: 'body',
       type: 'richText',

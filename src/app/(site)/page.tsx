@@ -24,12 +24,18 @@ export default async function HomePage() {
   const articles = (await payload.find({ collection: 'blogPosts', sort: '-publishedAt', depth: 0, limit: 3 })).docs
   // The facts several pages share, such as what the price includes (src/globals/SiteFacts.ts).
   const facts = await payload.findGlobal({ slug: 'site-facts', depth: 0 })
+  // The home page's photo, from its record in /admin (Pages → home → Image).
+  const photo = home?.image && typeof home.image === 'object' && home.image.url ? home.image : null
+  const heroImage = photo
+    ? { src: photo.url!, alt: photo.alt ?? '', width: photo.width ?? 1200, height: photo.height ?? 900 }
+    : null
 
   return (
     <div className="grid gap-section pt-6 sm:pt-10">
       <Hero
         title={home?.title ?? SITE_NAME}
         text={home?.intro}
+        image={heroImage}
         actions={
           <>
             <ButtonLink href="/workshops" size="lg">Book a workshop</ButtonLink>

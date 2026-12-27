@@ -214,6 +214,7 @@ export interface Page {
    */
   slug: string;
   intro?: string | null;
+  image?: (number | null) | Media;
   body?: {
     root: {
       type: string;
@@ -580,6 +581,7 @@ export interface PagesSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
   intro?: T;
+  image?: T;
   body?: T;
   updatedAt?: T;
   createdAt?: T;
