@@ -11,7 +11,7 @@ import { ButtonLink } from '@/components/site/ButtonLink'
 import { Notice } from '@/components/site/Notice'
 import { PageTitle } from '@/components/site/PageTitle'
 import { TrackStep } from '@/components/site/TrackStep'
-import { BOOKING_CONFIRMATION } from '@/content/campus-cycle'
+import { BOOKING_CONFIRMATION, PAYMENT_NOTICE } from '@/content/campus-cycle'
 import { formatSession } from '@/lib/format'
 import config from '@/payload.config'
 import { bookingIdFromRef } from '@/tasks/book-slot/receipt'
@@ -70,6 +70,7 @@ export default async function BookedPage({ params, searchParams }: Props) {
         <Notice tone="success" label="Saved" role="status">
           {/* "Your booking is saved." and the made-up-data notice: src/content/campus-cycle.ts. */}
           <p className="font-semibold">{BOOKING_CONFIRMATION}</p>
+                    <p>{PAYMENT_NOTICE}</p>
         </Notice>
         <section aria-labelledby="booking" className="framed grid gap-4 p-6 offset-terracotta">
           <h2 id="booking" className="text-xl">Your booking</h2>

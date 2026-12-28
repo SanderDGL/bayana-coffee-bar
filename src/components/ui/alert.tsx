@@ -12,8 +12,8 @@ import { cn } from '@/lib/utils'
 const alertVariants = cva('grid w-full gap-2 rounded-frame px-5 py-4 text-base text-ink', {
   variants: {
       tone: {
-      info: 'bg-muted-moss [--chip:var(--color-forest-tint)]',
-      success: 'bg-muted-moss [--chip:var(--color-sage-tint)]',
+      info: 'bg-muted-moss [--chip:var(--color-forest)] [&>[data-slot=alert-title]]:text-canvas',
+            success: 'bg-muted-moss [--chip:var(--color-forest)] [&>[data-slot=alert-title]]:text-canvas',
       warning: 'bg-warning-wash [--chip:var(--color-sand-tint)]',
       error: 'bg-error-wash [--chip:var(--color-terracotta-tint)]',
     },

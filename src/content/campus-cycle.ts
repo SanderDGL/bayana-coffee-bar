@@ -39,6 +39,9 @@ export const CAMPUS_CYCLE = {
 // in tests/e2e/helpers.ts, so a change here shows up there.)
 export const MADE_UP_DATA_NOTICE = 'This is a practice project: use made-up details; no one will contact you.'
 
+// Shown on the booking form and in the booking confirmation: this site takes no online payments.
+export const PAYMENT_NOTICE = 'Payment is only possible in person.'
+
 // What the booking confirmation page shows after a booking was saved.
 export const BOOKING_CONFIRMATION = `Your booking is saved. ${MADE_UP_DATA_NOTICE}`
 
