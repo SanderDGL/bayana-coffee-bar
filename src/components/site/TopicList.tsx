@@ -24,7 +24,7 @@ export function TopicList({ topics, className }: { topics?: TopicLike[] | null; 
         {shown.map((topic) => (
           <li key={topic.id}>
             {/* min-h-11: 44 px high, a target a finger can hit easily. */}
-            <ButtonLink href={topicHref(topic.slug)} variant="secondary" size="sm" className="min-h-11">
+            <ButtonLink href={topicHref(topic.slug)} variant="secondary" size="sm" className="min-h-11 rounded-full! border-transparent bg-terracotta-tint hover:border-ink hover:bg-terracotta-tint">
               {topic.name}
             </ButtonLink>
           </li>
