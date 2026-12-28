@@ -1,4 +1,4 @@
-// What this is: the big opening of the home page: a short line above the title (the tagline), the
+// What this is: the big opening of the home page: the café's logo, a short line (the tagline), the
 // title, one or two sentences, the main actions and a photo. No slideshow: one clear message and the
 // two things a user comes to do. On a phone the photo goes below the text.
 //
@@ -6,6 +6,7 @@
 // page's record and the media library in /admin; the actions from src/app/(site)/page.tsx.
 import Image from 'next/image'
 import type { ReactNode } from 'react'
+import cafeLogo from './bayana-cafe-logo.png'
 
 // W4: put your own name in this tagline
 const TAGLINE = 'Specialty coffee workshops in Ghent | a site by team 27'
@@ -21,6 +22,8 @@ export function Hero({ title, text, actions, image }: HeroProps) {
   return (
     <section className="grid items-center gap-block rounded-panel bg-oat p-6 sm:p-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:p-14">
       <div className="grid gap-5">
+        {/* The café that gives the workshops: it has a site of its own, so here its logo stays small. */}
+        <Image src={cafeLogo} alt="Bayana Café Bar" priority className="h-14 w-auto" />
         <p className="text-sm font-bold tracking-[0.08em] text-ink uppercase">{TAGLINE}</p>
         <h1 className="text-4xl">{title}</h1>
         {text && <p className="max-w-[46ch] text-lg">{text}</p>}
