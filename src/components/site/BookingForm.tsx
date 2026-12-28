@@ -26,7 +26,7 @@ import { SessionPicker, type SessionChoice } from '@/components/site/SessionPick
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
-import { MADE_UP_DATA_NOTICE } from '@/content/campus-cycle'
+import { MADE_UP_DATA_NOTICE, PAYMENT_NOTICE } from '@/content/campus-cycle'
 import type { BookingField, BookingResult, BookingValues } from '@/tasks/book-slot/createBooking'
 import { saveBooking } from '@/tasks/book-slot/saveBooking'
 import { typedValues } from '@/tasks/book-slot/typedValues'
@@ -148,6 +148,7 @@ export function BookingForm({ workshop, sessions, requestId }: BookingFormProps)
       </div>
 
       <Notice>
+                <p className="font-semibold">{PAYMENT_NOTICE}</p>
         <p>{MADE_UP_DATA_NOTICE}</p>
       </Notice>
 
