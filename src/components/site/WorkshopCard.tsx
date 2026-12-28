@@ -10,6 +10,12 @@ import { formatPrice, imageFrom, levelLabel } from '@/lib/format'
 import { FramedCard } from './FramedCard'
 import { TopicList } from './TopicList'
 
+// A card crops its photo around the middle. A workshop whose subject sits higher or lower in the photo
+// gets its own position here, by slug: the second number is how far down to look (50% is the middle).
+const PHOTO_POSITION: Record<string, string> = {
+  'world-of-drip-coffee': 'object-[50%_70%]',
+}
+
 type WorkshopCardProps = {
   workshop: Workshop
   // The end of the address the list was opened with ("?topic=…&level=…"). The link to the workshop
@@ -26,6 +32,7 @@ export function WorkshopCard({ workshop, query = '', headingLevel = 'h3', compac
       title={workshop.title}
       href={`/workshops/${workshop.slug}${query}`}
       image={imageFrom(workshop.image)}
+      imagePosition={PHOTO_POSITION[workshop.slug]}
       accent="forest"
       headingLevel={headingLevel}
       compact={compact}
