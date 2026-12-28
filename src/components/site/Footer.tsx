@@ -34,7 +34,7 @@ export function Footer() {
           </ul>
         </nav>
         <p className="border-t border-line pt-6 text-sm text-ink sm:col-span-2">
-          {SITE_NAME} is a fictional example site for the course Building better websites. Team code: T27-9N56.
+          {SITE_NAME} is a fictional example site for the course Creating Value with Websites. Team code: T27-9N56.
         </p>
       </div>
     </footer>

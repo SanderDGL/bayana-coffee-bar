@@ -19,12 +19,12 @@
 
 // The site's name: in the header, the footer and every browser tab ("<Page> · Bayana Café Bar", from
 // SITE_TITLE below). Change it here, once.
-export const SITE_NAME = 'Bayana Café Bar'
+export const SITE_NAME = 'Bayana Workshops'
 
 // The browser tab's title. The home page shows the name alone; every other page gives only its own part
 // (such as "Workshops") and Next.js adds " · " and the name after it, so a tab or a bookmark says both
 // what the page is and which site it belongs to. Used by src/app/(site)/layout.tsx.
-export const SITE_TITLE = { default: SITE_NAME, template: `%s · ${SITE_NAME}` }
+export const SITE_TITLE = { default: SITE_NAME, template: `%s | ${SITE_NAME}` }
 
 export const CAMPUS_CYCLE = {
   // The place, the e-mail address and the pricing rule (below) go into the Site facts global

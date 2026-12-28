@@ -74,5 +74,5 @@ export function filterQuery({ topic, level }: Pick<Filters, 'topic' | 'level'>):
 export function filterSummary(level: Level | null, topicName: string | null, count: number): string {
   const which = level ? `${level} workshops` : topicName ? 'workshops' : 'all workshops'
   const about = topicName ? ` about ${topicName}` : ''
-  return `Showing ${which}${about} — ${count} ${count === 1 ? 'workshop' : 'workshops'}`
+  return `Showing ${which}${about}: ${count} ${count === 1 ? 'workshop' : 'workshops'}`
 }

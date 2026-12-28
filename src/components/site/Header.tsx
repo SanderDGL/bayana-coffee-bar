@@ -2,12 +2,16 @@
 // menu straight to the page), the site's name, which always leads home, and the main menu (MainNav).
 // It does not stick to the top while scrolling, so it never covers what the user is reading.
 //
-// What to change for your own site: the little coffee mark (any lucide-react icon:
-// https://lucide.dev/icons). The site's name is SITE_NAME in src/content/campus-cycle.ts; the menu's
-// links are in MainNav.tsx.
+// What to change for your own site: the logo (bayana-logo.png, next to this file). Its alt text is the
+// site's name, SITE_NAME in src/content/campus-cycle.ts; the menu's links are in MainNav.tsx.
+//
+// The next line tells TypeScript that a picture can be imported. CI checks the types before Next.js
+// has made its own file for that.
+/// <reference types="next/image-types/global" />
+import Image from 'next/image'
 import Link from 'next/link'
-import { Coffee } from 'lucide-react'
 import { SITE_NAME } from '@/content/campus-cycle'
+import logo from './bayana-logo.png'
 import { MainNav } from './MainNav'
 
 export function Header() {
@@ -24,12 +28,9 @@ export function Header() {
         <div className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-8 gap-y-3 px-gutter py-4">
           <Link
             href="/"
-            className="flex min-h-11 items-center gap-3 font-heading text-xl font-black text-ink no-underline"
+            className="flex min-h-11 items-center"
           >
-            <span className="framed grid size-10 place-items-center rounded-control bg-sand-tint [--offset-size:3px]">
-              <Coffee aria-hidden="true" className="size-6" strokeWidth={2.25} />
-            </span>
-            {SITE_NAME}
+            <Image src={logo} alt={SITE_NAME} priority className="h-7 w-auto" />
           </Link>
           <MainNav />
         </div>

@@ -33,7 +33,7 @@ export default async function BlogArticlePage({ params }: Props) {
       <ParentLink href="/blog" label="Blog" current={post.title} />
       <PageTitle title={post.title} intro={post.excerpt} image={imageFrom(post.image)} tone="forest" className="mt-3 sm:mt-4" />
       <div className="grid gap-block">
-        <p className="text-ink-soft">{formatDate(post.publishedAt)} · {post.author}</p>
+        <p className="text-ink-soft">{formatDate(post.publishedAt)}, by {post.author}</p>
         <div className="rich-text">
           <RichText data={post.content} disableContainer />
         </div>

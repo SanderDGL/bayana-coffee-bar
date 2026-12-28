@@ -69,7 +69,7 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
             <li key={post.id} className="grid">
               <FramedCard title={post.title} href={`/blog/${post.slug}`} accent="forest">
                 <p>{post.excerpt}</p>
-                <p className="text-ink-soft">{formatDate(post.publishedAt)} · {post.author}</p>
+                <p className="text-ink-soft">{formatDate(post.publishedAt)}, by {post.author}</p>
               </FramedCard>
             </li>
           ))}

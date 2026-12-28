@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   // after it (src/content/campus-cycle.ts, SITE_TITLE).
   title: SITE_TITLE,
   description:
-    'Bayana Café Bar: specialty coffee workshops and a coffee blog, in the centre of Ghent. A fictional example site for the course Building better websites.',
+    'Bayana Café Bar: specialty coffee workshops and a coffee blog, in the centre of Ghent. A fictional example site for the course Creating Value with Websites.',
 }
 
 export default function SiteLayout({ children }: { children: ReactNode }) {
