@@ -23,8 +23,8 @@ export function TopicList({ topics, className }: { topics?: TopicLike[] | null; 
       <ul className="flex flex-wrap gap-2">
         {shown.map((topic) => (
           <li key={topic.id}>
-            {/* min-h-11: 44 px high, a target a finger can hit easily. */}
-            <ButtonLink href={topicHref(topic.slug)} variant="secondary" size="sm" className="min-h-11 rounded-full! border-transparent bg-terracotta-tint hover:border-ink hover:bg-terracotta-tint">
+             {/* min-h-8: 32 px high, slimmer than a button, so a topic reads as a tag. */}
+            <ButtonLink href={topicHref(topic.slug)} variant="secondary" size="sm" className="min-h-8 rounded-full! border-transparent bg-terracotta-tint py-0.5 hover:bg-terracotta/45">
               {topic.name}
             </ButtonLink>
           </li>
