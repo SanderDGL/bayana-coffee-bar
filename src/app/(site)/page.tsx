@@ -55,7 +55,7 @@ export default async function HomePage() {
           <ul className="grid gap-block lg:grid-cols-3">
             {workshops.map((workshop) => (
               <li key={workshop.id} className="grid">
-                <WorkshopCard workshop={workshop} />
+                                <WorkshopCard workshop={workshop} compact />
               </li>
             ))}
           </ul>

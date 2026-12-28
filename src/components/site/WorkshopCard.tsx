@@ -16,9 +16,11 @@ type WorkshopCardProps = {
   // carries it, so the workshop's page can link back to the same filtered list.
   query?: string
   headingLevel?: 'h2' | 'h3'
+  // true: a shorter card for the home page, with a low picture on top and without the topics.
+  compact?: boolean
 }
 
-export function WorkshopCard({ workshop, query = '', headingLevel = 'h3' }: WorkshopCardProps) {
+export function WorkshopCard({ workshop, query = '', headingLevel = 'h3', compact = false }: WorkshopCardProps) {
   return (
     <FramedCard
       title={workshop.title}
@@ -26,6 +28,7 @@ export function WorkshopCard({ workshop, query = '', headingLevel = 'h3' }: Work
       image={imageFrom(workshop.image)}
       accent="forest"
       headingLevel={headingLevel}
+      compact={compact}
     >
       <Badge tone={workshop.level === 'beginner' ? 'sage' : 'sand'}>{levelLabel(workshop.level)}</Badge>
       <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1">
@@ -35,7 +38,7 @@ export function WorkshopCard({ workshop, query = '', headingLevel = 'h3' }: Work
         <dd className="font-semibold">{formatPrice(workshop.price)}</dd>
       </dl>
       <p>{workshop.summary}</p>
-      <TopicList topics={workshop.topics} />
+      {!compact && <TopicList topics={workshop.topics} />}
     </FramedCard>
   )
 }
